@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.21">
+	<ConfigVersions>
+		<Metadata name="Catalog.Книги" id="660b9867-17e4-4ec6-b73f-103ad8d123f1" configVersion="2708302860c22e4d8af950cdeac6509100000000">
+			<Metadata name="Catalog.Книги.Attribute.Автор" id="82e293b1-d0e8-4e80-a455-c1a204b77040"/>
+			<Metadata name="Catalog.Книги.Attribute.Технология" id="ac24699d-fedd-403c-9a93-5ad8ac9889bb"/>
+		</Metadata>
+		<Metadata name="Catalog.Технологии" id="1defab1c-febd-4cc6-91f1-01cd66d71a12" configVersion="e30aaa87a6b33c4f9fb070902577fed700000000"/>
+		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="2eca4245fc9b4a43838a7e2372fa363e00000000"/>
+		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="a4a8a66dc326e545878aa7e2d918f1b900000000"/>
+		<Metadata name="Constant.АдресAPIБиблиотеки" id="c242bfea-3fb8-4144-b7a3-a8e0136f0821" configVersion="8f32411496b79b4cb9c11c51049a18d600000000"/>
+		<Metadata name="Constant.ПоследнийИДСобытия" id="f7471756-db91-448b-8312-d83889f512a5" configVersion="12ffbe7a9efea5469d79cf50f7c26fdf00000000"/>
+		<Metadata name="Constant.ТокенAPIБиблиотеки" id="756fa660-4051-47b5-ba12-cab7d470a9a3" configVersion="63b179c892243f4d98d5fd14fc7cb68200000000"/>
+		<Metadata name="InformationRegister.ОткрытияЧиталки" id="5f3be645-9b00-4e2e-985a-403fbcd29546" configVersion="17c70ff76288ce44bbe4e1761fe2505300000000">
+			<Metadata name="InformationRegister.ОткрытияЧиталки.Dimension.ИДСобытия" id="0b76ad69-2c68-4c89-94ec-3a0c4f4942d6"/>
+			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.ВремяОткрытия" id="0ed771c1-5aad-4dee-81b8-884bd6406e2b"/>
+			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.Книга" id="17529673-94a4-4ddb-a772-02b072a07586"/>
+		</Metadata>
+		<Metadata name="Language.Русский" id="e4e2f895-d962-4116-8fb6-131da3771c38" configVersion="fbffd5991dcb62498c305bd2f3d6355200000000"/>
+		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="115e09f4be5f6541a1619d77c5cc231d00000000"/>
+		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="9af5b1a85e2f884588eb2eb2d209e53200000000"/>
+		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="258aaa4f2e89e74a834e36baeb81ac5700000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
