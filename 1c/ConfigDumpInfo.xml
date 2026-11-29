@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.21">
 	<ConfigVersions>
-		<Metadata name="Catalog.Книги" id="660b9867-17e4-4ec6-b73f-103ad8d123f1" configVersion="2708302860c22e4d8af950cdeac6509100000000">
+		<Metadata name="Catalog.Книги" id="660b9867-17e4-4ec6-b73f-103ad8d123f1" configVersion="c571c7e258c6d54ab291c5bcbda53cae00000000">
 			<Metadata name="Catalog.Книги.Attribute.Автор" id="82e293b1-d0e8-4e80-a455-c1a204b77040"/>
 			<Metadata name="Catalog.Книги.Attribute.Технология" id="ac24699d-fedd-403c-9a93-5ad8ac9889bb"/>
 		</Metadata>
@@ -17,8 +17,8 @@
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.Книга" id="17529673-94a4-4ddb-a772-02b072a07586"/>
 		</Metadata>
 		<Metadata name="Language.Русский" id="e4e2f895-d962-4116-8fb6-131da3771c38" configVersion="fbffd5991dcb62498c305bd2f3d6355200000000"/>
-		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="115e09f4be5f6541a1619d77c5cc231d00000000"/>
-		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="9af5b1a85e2f884588eb2eb2d209e53200000000"/>
+		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="cf70799d38c20944828eb07cf3acee4700000000"/>
+		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="46d07c3b73efab418d0be9f2624e095200000000"/>
 		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="258aaa4f2e89e74a834e36baeb81ac5700000000"/>
 	</ConfigVersions>
 </ConfigDumpInfo>
