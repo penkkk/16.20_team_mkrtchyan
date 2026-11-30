@@ -256,8 +256,8 @@
 			<ObjectAutonumerationMode>NotAutoFree</ObjectAutonumerationMode>
 			<ModalityUseMode>DontUse</ModalityUseMode>
 			<SynchronousPlatformExtensionAndAddInCallUseMode>DontUse</SynchronousPlatformExtensionAndAddInCallUseMode>
-			<InterfaceCompatibilityMode>Taxi</InterfaceCompatibilityMode>
-			<Version85InterfaceMigrationMode>DontUse</Version85InterfaceMigrationMode>
+			<InterfaceCompatibilityMode>Version8_5</InterfaceCompatibilityMode>
+			<Version85InterfaceMigrationMode>Use</Version85InterfaceMigrationMode>
 			<DatabaseTablespacesUseMode>DontUse</DatabaseTablespacesUseMode>
 			<CompatibilityMode>Version8_5_1</CompatibilityMode>
 			<DefaultConstantsForm/>
@@ -279,6 +279,7 @@
 			<Enum>ВидыПлатежей</Enum>
 			<Enum>СтатусыПлатежа</Enum>
 			<Report>ОткрытияПоКнигам</Report>
+			<DataProcessor>ТестовыеДанные</DataProcessor>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
 		</ChildObjects>
 	</Configuration>

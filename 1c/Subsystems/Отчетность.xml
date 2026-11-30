@@ -25,6 +25,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ПользователиБиблиотеки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Платежи</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ОткрытияПоКнигам</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ТестовыеДанные</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
