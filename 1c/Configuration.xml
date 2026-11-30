@@ -278,6 +278,7 @@
 			<Enum>СтатусыПодписки</Enum>
 			<Enum>ВидыПлатежей</Enum>
 			<Enum>СтатусыПлатежа</Enum>
+			<Report>ОткрытияПоКнигам</Report>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
 		</ChildObjects>
 	</Configuration>

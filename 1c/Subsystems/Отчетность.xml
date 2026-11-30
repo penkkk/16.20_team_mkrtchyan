@@ -24,6 +24,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Enum.СтатусыПлатежа</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ПользователиБиблиотеки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Платежи</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ОткрытияПоКнигам</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
