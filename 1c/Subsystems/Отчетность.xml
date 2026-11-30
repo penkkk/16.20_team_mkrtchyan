@@ -19,6 +19,11 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Технологии</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Книги</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ОткрытияЧиталки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.СтатусыПодписки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.ВидыПлатежей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.СтатусыПлатежа</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ПользователиБиблиотеки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Платежи</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

@@ -270,8 +270,14 @@
 			<Constant>АдресAPIБиблиотеки</Constant>
 			<Constant>ТокенAPIБиблиотеки</Constant>
 			<Constant>ПоследнийИДСобытия</Constant>
+			<Constant>ДатаИзмененияПлатежей</Constant>
 			<Catalog>Технологии</Catalog>
 			<Catalog>Книги</Catalog>
+			<Catalog>ПользователиБиблиотеки</Catalog>
+			<Catalog>Платежи</Catalog>
+			<Enum>СтатусыПодписки</Enum>
+			<Enum>ВидыПлатежей</Enum>
+			<Enum>СтатусыПлатежа</Enum>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
 		</ChildObjects>
 	</Configuration>
