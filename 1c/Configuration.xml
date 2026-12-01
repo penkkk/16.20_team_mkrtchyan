@@ -280,6 +280,7 @@
 			<Enum>СтатусыПлатежа</Enum>
 			<Report>ОткрытияПоКнигам</Report>
 			<Report>ПодпискиПоСтатусам</Report>
+			<Report>ПлатежиЗаПериод</Report>
 			<DataProcessor>ТестовыеДанные</DataProcessor>
 			<DataProcessor>ЗагрузкаДанныхБиблиотеки</DataProcessor>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
