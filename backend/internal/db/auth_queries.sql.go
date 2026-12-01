@@ -324,6 +324,7 @@ SELECT
     u.surname,
     u.created_at,
     u.updated_at,
+    u.role,
     up.password_hash
 FROM auth.users AS u
 JOIN auth.user_passwords AS up ON up.user_id = u.id
@@ -341,6 +342,7 @@ type GetUserCredentialsByLoginRow struct {
 	Surname      pgtype.Text
 	CreatedAt    pgtype.Timestamptz
 	UpdatedAt    pgtype.Timestamptz
+	Role         string
 	PasswordHash string
 }
 
@@ -356,6 +358,7 @@ func (q *Queries) GetUserCredentialsByLogin(ctx context.Context, username string
 		&i.Surname,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Role,
 		&i.PasswordHash,
 	)
 	return i, err

@@ -3,9 +3,9 @@ package book
 import "opd/internal/db"
 
 type PostgresRepository struct {
-	db db.DBTX
+	queries *db.Queries
 }
 
 func NewPostgresRepository(dbt db.DBTX) *PostgresRepository {
-	return &PostgresRepository{db: dbt}
+	return &PostgresRepository{queries: db.New(dbt)}
 }

@@ -67,10 +67,10 @@ func TestAddPasswordService(t *testing.T) {
 }
 
 func TestMeService(t *testing.T) {
-	repo := &accountRepository{user: authrepo.User{ID: "user-1", Username: "alice", Email: "alice@example.com"}}
+	repo := &accountRepository{user: authrepo.User{ID: "user-1", Username: "alice", Email: "alice@example.com", Role: "admin"}}
 	service := authservice.NewAuthService(repo, nil, nil, nil, authservice.OAuthConfig{})
 	user, err := service.Me(context.Background(), authservice.MeInput{UserID: "user-1"})
-	if err != nil || user.ID != "user-1" || user.Username != "alice" || user.Email != "alice@example.com" {
+	if err != nil || user.ID != "user-1" || user.Username != "alice" || user.Email != "alice@example.com" || user.Role != "admin" {
 		t.Fatalf("unexpected profile: %+v, err=%v", user, err)
 	}
 	repo.userErr = authrepo.ErrNotFound

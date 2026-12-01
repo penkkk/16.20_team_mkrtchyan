@@ -1,0 +1,19 @@
+-- name: CreateBook :one
+INSERT INTO books (title, author, description, access_level, level, topic, book_key, cover_key, book_filename)
+VALUES (sqlc.arg(title), sqlc.arg(author), sqlc.arg(description), sqlc.arg(access_level), sqlc.arg(level), sqlc.arg(topic), sqlc.arg(book_key), sqlc.arg(cover_key), sqlc.arg(book_filename))
+RETURNING id::text;
+
+-- name: ListBooks :many
+SELECT id::text, title, author, description, access_level, level, topic
+FROM books
+WHERE (sqlc.arg(search)::text = '' OR strpos(lower(title), lower(sqlc.arg(search)::text)) > 0 OR strpos(lower(author), lower(sqlc.arg(search)::text)) > 0 OR strpos(lower(topic), lower(sqlc.arg(search)::text)) > 0)
+  AND (sqlc.arg(topic)::text = '' OR lower(topic) = lower(sqlc.arg(topic)::text))
+ORDER BY created_at DESC, id DESC
+LIMIT sqlc.arg(page_limit)::bigint OFFSET sqlc.arg(page_offset)::bigint;
+
+-- name: GetBook :one
+SELECT title, book_key, cover_key, book_filename, access_level
+FROM books WHERE id = sqlc.arg(book_id)::text::uuid;
+
+-- name: DeleteBook :execrows
+DELETE FROM books WHERE id = sqlc.arg(book_id)::text::uuid;

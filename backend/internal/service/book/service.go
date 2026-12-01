@@ -25,7 +25,7 @@ type bookRepository interface {
 	Delete(context.Context, string) error
 }
 
-type fileStorage interface {
+type Storage interface {
 	Put(context.Context, string, string, string, io.ReadSeeker, int64) error
 	Delete(context.Context, string, string) error
 	Get(context.Context, string, string) (io.ReadCloser, string, int64, error)
@@ -33,11 +33,11 @@ type fileStorage interface {
 
 type bookService struct {
 	repo         bookRepository
-	storage      fileStorage
+	storage      Storage
 	booksBucket  string
 	coversBucket string
 }
 
-func NewBookService(repo bookRepository, storage fileStorage, booksBucket, coversBucket string) BookService {
+func NewBookService(repo bookRepository, storage Storage, booksBucket, coversBucket string) BookService {
 	return &bookService{repo: repo, storage: storage, booksBucket: booksBucket, coversBucket: coversBucket}
 }

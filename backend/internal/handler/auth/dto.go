@@ -48,4 +48,5 @@ type UserResponse struct {
 	TgUsername string `json:"tg_username"`
 	Name       string `json:"name"`
 	Surname    string `json:"surname"`
+	Role       string `json:"role"`
 }

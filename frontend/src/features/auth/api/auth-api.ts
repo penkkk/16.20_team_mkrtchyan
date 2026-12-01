@@ -19,6 +19,7 @@ export type CurrentUser = {
   tg_username: string
   name: string
   surname: string
+  role: 'user' | 'admin'
 }
 
 type LoginResponse = {
@@ -75,7 +76,7 @@ async function refreshAccessToken(): Promise<string | null> {
 
 export async function authenticatedFetch(path: string, init: RequestInit = {}): Promise<Response> {
   let token = accessToken ?? await refreshAccessToken()
-  if (!token) throw new Error('Войдите в аккаунт администратора, чтобы загрузить книгу.')
+  if (!token) throw new Error('Войдите в аккаунт.')
 
   const request = (currentToken: string) => {
     const headers = new Headers(init.headers)
@@ -87,12 +88,12 @@ export async function authenticatedFetch(path: string, init: RequestInit = {}): 
   if (response.status === 401) {
     if (accessToken === token) accessToken = null
     token = accessToken ?? await refreshAccessToken()
-    if (!token) throw new Error('Сессия истекла. Войдите в аккаунт администратора.')
+    if (!token) throw new Error('Сессия истекла. Войдите в аккаунт.')
     response = await request(token)
   }
   if (response.status === 401) {
     if (accessToken === token) accessToken = null
-    throw new Error('Сессия истекла. Войдите в аккаунт администратора.')
+    throw new Error('Сессия истекла. Войдите в аккаунт.')
   }
   return response
 }

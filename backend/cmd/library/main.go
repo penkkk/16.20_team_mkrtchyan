@@ -11,11 +11,11 @@ import (
 	bookhandler "opd/internal/handler/book"
 	"opd/internal/handler/integration"
 	"opd/internal/handler/middleware"
+	subscriptionhandler "opd/internal/handler/subscription"
 	"opd/internal/repository"
 	integrationrepo "opd/internal/repository/integration"
 	"opd/internal/service"
 	authservice "opd/internal/service/auth"
-	bookservice "opd/internal/service/book"
 	token "opd/internal/service/token"
 	"opd/internal/storage"
 
@@ -74,14 +74,7 @@ func main() {
 
 	tokenManager := token.NewJWTManager(cfg.JWTSecret, cfg.JWTIssuer, cfg.JWTAudience, 15*time.Minute)
 	repositories := repository.NewRepositoriesWithTxManager(db)
-	services := service.NewServices(repositories, tokenManager, client, authservice.OAuthConfig{
-		GoogleClientID:     cfg.GoogleOAuthClientID,
-		YandexClientID:     cfg.YandexOAuthClientID,
-		AppPublicURL:       cfg.AppPublicURL,
-		YandexClientSecret: cfg.YandexOAuthClientSecret,
-		GoogleClientSecret: cfg.GoogleOAuthClientSecret,
-	})
-	authHandler := authhandler.NewHandler(services.Auth)
+
 	if cfg.S3BooksBucket == cfg.S3CoversBucket {
 		log.Fatal("book and cover buckets must be different")
 	}
@@ -100,8 +93,19 @@ func main() {
 		log.Fatalf("initialize Garage buckets: %v", bootstrapErr)
 	}
 	s3store := storage.NewS3(cfg.S3Endpoint, cfg.S3Region, cfg.S3AccessKey, cfg.S3SecretKey)
-	bookService := bookservice.NewBookService(repositories.Book, s3store, cfg.S3BooksBucket, cfg.S3CoversBucket)
-	bookHandler := bookhandler.NewHandler(bookService)
+	services := service.NewServices(repositories, tokenManager, client, authservice.OAuthConfig{
+		GoogleClientID:     cfg.GoogleOAuthClientID,
+		YandexClientID:     cfg.YandexOAuthClientID,
+		AppPublicURL:       cfg.AppPublicURL,
+		YandexClientSecret: cfg.YandexOAuthClientSecret,
+		GoogleClientSecret: cfg.GoogleOAuthClientSecret,
+	}, service.BookConfig{
+		Storage:      s3store,
+		BooksBucket:  cfg.S3BooksBucket,
+		CoversBucket: cfg.S3CoversBucket,
+	})
+	authHandler := authhandler.NewHandler(services.Auth)
+	bookHandler := bookhandler.NewHandler(services.Book)
 
 	router := gin.Default()
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
@@ -115,6 +119,9 @@ func main() {
 		authHandler.RegisterRoutes(v1, authRequired)
 		bookHandler.RegisterRoutes(v1, authRequired, adminRequired)
 		integration.RegisterRoutes(v1, integrationrepo.New(db), cfg.Integration1CToken)
+		subscriptionHandler := subscriptionhandler.NewHandler(services.Subscription)
+		subscriptionHandler.RegisterRoutes(v1, authRequired)
+		v1.GET("/books/:id/file", authRequired, subscriptionHandler.RequireBookAccess(), bookHandler.ReadFile)
 	}
 
 	router.GET("/ping", func(c *gin.Context) {
