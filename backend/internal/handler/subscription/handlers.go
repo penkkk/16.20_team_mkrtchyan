@@ -14,11 +14,13 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+const errorKey = "error"
+
 func (h *Handler) respond(c *gin.Context, action func(context.Context, string) (subscriptionservice.State, error)) {
 	state, err := action(c.Request.Context(), c.GetString(middleware.UserIDKey))
 	if err != nil {
 		log.Printf("subscription operation: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "subscription operation failed"})
+		c.JSON(http.StatusInternalServerError, gin.H{errorKey: "subscription operation failed"})
 		return
 	}
 	c.JSON(http.StatusOK, Response{Active: state.Active, StartsAt: state.StartsAt, ExpiresAt: state.ExpiresAt})
@@ -32,21 +34,21 @@ var uuidPattern = regexp.MustCompile(`(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[
 func (h *Handler) RequireBookAccess() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if !uuidPattern.MatchString(c.Param("id")) {
-			c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "invalid book id"})
+			c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{errorKey: "invalid book id"})
 			return
 		}
 		allowed, err := h.service.CanRead(c.Request.Context(), c.GetString(middleware.UserIDKey), c.Param("id"))
 		if errors.Is(err, bookrepo.ErrNotFound) {
-			c.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "book not found"})
+			c.AbortWithStatusJSON(http.StatusNotFound, gin.H{errorKey: "book not found"})
 			return
 		}
 		if err != nil {
 			log.Printf("book access: %v", err)
-			c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "book access check failed"})
+			c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{errorKey: "book access check failed"})
 			return
 		}
 		if !allowed {
-			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "subscription required"})
+			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{errorKey: "subscription required"})
 			return
 		}
 		c.Next()
