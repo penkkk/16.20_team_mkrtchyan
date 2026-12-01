@@ -5,7 +5,7 @@
 			<Metadata name="Catalog.Книги.Attribute.Автор" id="82e293b1-d0e8-4e80-a455-c1a204b77040"/>
 			<Metadata name="Catalog.Книги.Attribute.Технология" id="ac24699d-fedd-403c-9a93-5ad8ac9889bb"/>
 		</Metadata>
-		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="ea97741878797546a944d7bc99d79db100000000">
+		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="0959aa7696240a4eb48c7ef74c95053e00000000">
 			<Metadata name="Catalog.Платежи.Attribute.Сумма" id="2d4b551b-aa9f-40e6-9725-d5d2071ff55b"/>
 			<Metadata name="Catalog.Платежи.Attribute.Пользователь" id="37a9f388-954a-4b4f-bdb9-a1755c8ea2a3"/>
 			<Metadata name="Catalog.Платежи.Attribute.ВидПлатежа" id="38ab2177-b99d-4f62-994e-37d374f14ff2"/>
@@ -21,7 +21,7 @@
 		<Metadata name="Catalog.Технологии" id="1defab1c-febd-4cc6-91f1-01cd66d71a12" configVersion="270a5ef132b9464fb82212c77a58a8d000000000"/>
 		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="ac9bc7253b9ed943a7af9aec0e1c62a000000000"/>
 		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки.Module" id="4de9d43a-5ead-4498-a030-088c0e5a702a.0" configVersion="ef9974e368522f4e9010b16503a1717800000000"/>
-		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="774e3ef0b68fc04c8d1eabd526a4c8d500000000"/>
+		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="d83d7afd679f7b43b0f59ec20e45f1e300000000"/>
 		<Metadata name="Constant.АдресAPIБиблиотеки" id="c242bfea-3fb8-4144-b7a3-a8e0136f0821" configVersion="8f32411496b79b4cb9c11c51049a18d600000000"/>
 		<Metadata name="Constant.ДатаИзмененияПлатежей" id="6a866815-9196-4ee4-a544-051569a5c328" configVersion="fd424b9dcccde449a54023ebdfe1994200000000"/>
 		<Metadata name="Constant.ПоследнийИДСобытия" id="f7471756-db91-448b-8312-d83889f512a5" configVersion="12ffbe7a9efea5469d79cf50f7c26fdf00000000"/>
@@ -53,6 +53,9 @@
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.Пользователь" id="beab8017-4bb6-4eed-a6b4-a578980d9d96"/>
 		</Metadata>
 		<Metadata name="Language.Русский" id="e4e2f895-d962-4116-8fb6-131da3771c38" configVersion="fbffd5991dcb62498c305bd2f3d6355200000000"/>
+		<Metadata name="Report.АктивностьПользователей" id="03a01d78-93fa-4aed-8ee1-de03c13c2a7d" configVersion="5e211affb724b04094e387ca84cb83ac00000000"/>
+		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="1d043225-513c-4e70-b4c6-7043c98772ae" configVersion="8197c6f032887a43854fe9b82cfc339b00000000"/>
+		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="1d043225-513c-4e70-b4c6-7043c98772ae.0" configVersion="0056cd957a7a4c48b6e14db062f4e9aa00000000"/>
 		<Metadata name="Report.ОткрытияПоКнигам" id="121e5ab6-aca1-4cfd-a798-55a43912e89d" configVersion="57342c87a6b6924e86b85f3f89d3e68600000000"/>
 		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d" configVersion="a73611e14ccd2a49a47541d6ba88b39700000000"/>
 		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d.0" configVersion="7f67b06483d35e419d1ce4cce7fe813500000000"/>
@@ -64,6 +67,6 @@
 		<Metadata name="Report.ПодпискиПоСтатусам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="3ee8f2f8-5306-47e0-a870-99a5cd366440.0" configVersion="1de2da9409779d41b5527464ec2d5b9000000000"/>
 		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="3132ebed0996de4dbb76a67b6738527700000000"/>
 		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="01fca5165ab2954fbc0e1df02b2d1fb700000000"/>
-		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="6f96c9dc42f17646bd56c7d55b2955e100000000"/>
+		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="9ed99e4a6192524ebb2f7ac0b1ac751d00000000"/>
 	</ConfigVersions>
 </ConfigDumpInfo>

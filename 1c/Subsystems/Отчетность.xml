@@ -29,6 +29,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ЗагрузкаДанныхБиблиотеки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ПодпискиПоСтатусам</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ПлатежиЗаПериод</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.АктивностьПользователей</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

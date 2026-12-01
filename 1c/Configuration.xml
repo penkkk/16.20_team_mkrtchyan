@@ -257,7 +257,7 @@
 			<ModalityUseMode>DontUse</ModalityUseMode>
 			<SynchronousPlatformExtensionAndAddInCallUseMode>DontUse</SynchronousPlatformExtensionAndAddInCallUseMode>
 			<InterfaceCompatibilityMode>Version8_5</InterfaceCompatibilityMode>
-			<Version85InterfaceMigrationMode>Use</Version85InterfaceMigrationMode>
+			<Version85InterfaceMigrationMode>DontUse</Version85InterfaceMigrationMode>
 			<DatabaseTablespacesUseMode>DontUse</DatabaseTablespacesUseMode>
 			<CompatibilityMode>Version8_5_1</CompatibilityMode>
 			<DefaultConstantsForm/>
@@ -281,6 +281,7 @@
 			<Report>ОткрытияПоКнигам</Report>
 			<Report>ПодпискиПоСтатусам</Report>
 			<Report>ПлатежиЗаПериод</Report>
+			<Report>АктивностьПользователей</Report>
 			<DataProcessor>ТестовыеДанные</DataProcessor>
 			<DataProcessor>ЗагрузкаДанныхБиблиотеки</DataProcessor>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
