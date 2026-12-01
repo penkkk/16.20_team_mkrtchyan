@@ -14,6 +14,7 @@ type User struct {
 	TgUsername string
 	Name       string
 	Surname    string
+	Role       string
 }
 
 type CreateUserInput struct {

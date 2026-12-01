@@ -48,3 +48,24 @@ type AuthUserPassword struct {
 	UserID       pgtype.UUID
 	PasswordHash string
 }
+
+type Book struct {
+	ID           pgtype.UUID
+	Title        string
+	Author       string
+	Description  string
+	AccessLevel  string
+	Level        string
+	Topic        string
+	BookKey      string
+	CoverKey     string
+	CreatedAt    pgtype.Timestamptz
+	BookFilename string
+}
+
+type Subscription struct {
+	UserID      pgtype.UUID
+	StartsAt    pgtype.Timestamptz
+	ExpiresAt   pgtype.Timestamptz
+	CancelledAt pgtype.Timestamptz
+}

@@ -226,3 +226,6 @@ func downloadFilename(title, original, contentType string) string {
 	}
 	return name
 }
+
+// ReadFile serves a book after the caller has checked access.
+func (h *Handler) ReadFile(c *gin.Context) { h.download(c) }

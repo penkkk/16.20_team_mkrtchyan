@@ -17,9 +17,13 @@ import (
 
 	authhandler "opd/internal/handler/auth"
 	"opd/internal/handler/middleware"
+	subscriptionhandler "opd/internal/handler/subscription"
 	"opd/internal/repository"
 	authrepo "opd/internal/repository/auth"
+	bookrepo "opd/internal/repository/book"
+	subscriptionrepo "opd/internal/repository/subscription"
 	authservice "opd/internal/service/auth"
+	subscriptionservice "opd/internal/service/subscription"
 	"opd/internal/service/token"
 
 	"github.com/gin-gonic/gin"
@@ -72,6 +76,7 @@ func TestIntegrationAuthLifecycle(t *testing.T) {
 
 	manager := token.NewJWTManager("integration-secret", "opd-test", "opd-test", 15*time.Minute)
 	repos := repository.NewRepositoriesWithTxManager(pool)
+	testBookRepository(t, repos.Book)
 	service := authservice.NewAuthService(repos.Auth, repos.TxManager, manager, client, authservice.OAuthConfig{})
 	username := fmt.Sprintf("test_%d", time.Now().UnixNano())
 	registered, err := service.Register(ctx, authservice.RegisterInput{
@@ -87,6 +92,7 @@ func TestIntegrationAuthLifecycle(t *testing.T) {
 			t.Errorf("delete test user: %v", err)
 		}
 	}()
+	testSubscription(t, pool, repos.Book, registered.User.ID)
 	role, err := repos.Auth.GetUserRoleByID(ctx, authrepo.GetRoleByUserID{UserID: registered.User.ID})
 	if err != nil || role != "user" {
 		t.Fatalf("default user role: role=%q, err=%v", role, err)
@@ -152,4 +158,52 @@ func TestIntegrationAuthLifecycle(t *testing.T) {
 func refreshHash(value string) string {
 	hash := sha256.Sum256([]byte(value))
 	return hex.EncodeToString(hash[:])
+}
+
+func testSubscription(t *testing.T, pool *pgxpool.Pool, books *bookrepo.PostgresRepository, userID string) {
+	t.Helper()
+	ctx := context.Background()
+	var id string
+	if err := pool.QueryRow(ctx, `INSERT INTO books (title, author, description, access_level, level, topic, book_key, cover_key) VALUES ('Test', 'Author', 'Test', 'subscription', 'beginner', 'Test', 'subscription-test-book', 'subscription-test-cover') RETURNING id::text`).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	defer pool.Exec(ctx, `DELETE FROM books WHERE id = $1`, id)
+	router := gin.New()
+	group := router.Group("/api")
+	auth := func(c *gin.Context) { c.Set(middleware.UserIDKey, userID); c.Next() }
+	handler := subscriptionhandler.NewHandler(subscriptionservice.NewSubscriptionService(subscriptionrepo.NewPostgresRepository(pool), books))
+	handler.RegisterRoutes(group, auth)
+	group.GET("/books/:id/file", auth, handler.RequireBookAccess(), func(c *gin.Context) { c.Status(http.StatusNoContent) })
+	request := func(method, path string, expected int) {
+		t.Helper()
+		response := httptest.NewRecorder()
+		router.ServeHTTP(response, httptest.NewRequest(method, path, nil))
+		if response.Code != expected {
+			t.Fatalf("%s %s: got %d: %s", method, path, response.Code, response.Body.String())
+		}
+	}
+	path := "/api/books/" + id + "/file"
+	request("GET", path, http.StatusForbidden)
+	request("POST", "/api/subscription", http.StatusOK)
+	request("GET", path, http.StatusNoContent)
+	var expiry time.Time
+	if err := pool.QueryRow(ctx, `SELECT expires_at FROM subscriptions WHERE user_id = $1`, userID).Scan(&expiry); err != nil {
+		t.Fatal(err)
+	}
+	request("POST", "/api/subscription", http.StatusOK)
+	var repeated time.Time
+	if err := pool.QueryRow(ctx, `SELECT expires_at FROM subscriptions WHERE user_id = $1`, userID).Scan(&repeated); err != nil || !expiry.Equal(repeated) {
+		t.Fatalf("repeated activation changed expiry: %v", err)
+	}
+	request("DELETE", "/api/subscription", http.StatusOK)
+	request("GET", path, http.StatusForbidden)
+	request("POST", "/api/subscription", http.StatusOK)
+	if _, err := pool.Exec(ctx, `UPDATE subscriptions SET expires_at = now() - interval '1 second' WHERE user_id = $1`, userID); err != nil {
+		t.Fatal(err)
+	}
+	request("GET", path, http.StatusForbidden)
+	if _, err := pool.Exec(ctx, `UPDATE books SET access_level = 'free' WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	request("GET", path, http.StatusNoContent)
 }

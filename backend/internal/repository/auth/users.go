@@ -166,6 +166,7 @@ func userFromDB(user db.AuthUser) User {
 		TgUsername: stringFromText(user.TgUsername),
 		Name:       stringFromText(user.Name),
 		Surname:    stringFromText(user.Surname),
+		Role:       user.Role,
 		CreatedAt:  user.CreatedAt.Time,
 		UpdatedAt:  user.UpdatedAt.Time,
 	}
@@ -180,6 +181,7 @@ func userCredentialsFromDB(credentials db.GetUserCredentialsByLoginRow) UserCred
 			TgUsername: stringFromText(credentials.TgUsername),
 			Name:       stringFromText(credentials.Name),
 			Surname:    stringFromText(credentials.Surname),
+			Role:       credentials.Role,
 			CreatedAt:  credentials.CreatedAt.Time,
 			UpdatedAt:  credentials.UpdatedAt.Time,
 		},

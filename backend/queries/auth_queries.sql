@@ -88,6 +88,7 @@ SELECT
     u.surname,
     u.created_at,
     u.updated_at,
+    u.role,
     up.password_hash
 FROM auth.users AS u
 JOIN auth.user_passwords AS up ON up.user_id = u.id
