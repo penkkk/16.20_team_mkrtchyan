@@ -5,7 +5,7 @@
 			<Metadata name="Catalog.Книги.Attribute.Автор" id="82e293b1-d0e8-4e80-a455-c1a204b77040"/>
 			<Metadata name="Catalog.Книги.Attribute.Технология" id="ac24699d-fedd-403c-9a93-5ad8ac9889bb"/>
 		</Metadata>
-		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="8c18a019f2f0a445bb5300447008f5db00000000">
+		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="c55c78a05b8cc745b16060ff7bf1b58900000000">
 			<Metadata name="Catalog.Платежи.Attribute.Сумма" id="2d4b551b-aa9f-40e6-9725-d5d2071ff55b"/>
 			<Metadata name="Catalog.Платежи.Attribute.Пользователь" id="37a9f388-954a-4b4f-bdb9-a1755c8ea2a3"/>
 			<Metadata name="Catalog.Платежи.Attribute.ВидПлатежа" id="38ab2177-b99d-4f62-994e-37d374f14ff2"/>
@@ -19,12 +19,16 @@
 			<Metadata name="Catalog.ПользователиБиблиотеки.Attribute.ДатаРегистрации" id="d45e0d9a-fbed-46f6-96ec-da68ddfd798e"/>
 		</Metadata>
 		<Metadata name="Catalog.Технологии" id="1defab1c-febd-4cc6-91f1-01cd66d71a12" configVersion="270a5ef132b9464fb82212c77a58a8d000000000"/>
-		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="2eca4245fc9b4a43838a7e2372fa363e00000000"/>
-		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="5cdfd866b2b8f74ca48f8720dce5c95800000000"/>
+		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="ac9bc7253b9ed943a7af9aec0e1c62a000000000"/>
+		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки.Module" id="4de9d43a-5ead-4498-a030-088c0e5a702a.0" configVersion="ef9974e368522f4e9010b16503a1717800000000"/>
+		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="c5157da42977dc45af2d315b94dca74600000000"/>
 		<Metadata name="Constant.АдресAPIБиблиотеки" id="c242bfea-3fb8-4144-b7a3-a8e0136f0821" configVersion="8f32411496b79b4cb9c11c51049a18d600000000"/>
 		<Metadata name="Constant.ДатаИзмененияПлатежей" id="6a866815-9196-4ee4-a544-051569a5c328" configVersion="fd424b9dcccde449a54023ebdfe1994200000000"/>
 		<Metadata name="Constant.ПоследнийИДСобытия" id="f7471756-db91-448b-8312-d83889f512a5" configVersion="12ffbe7a9efea5469d79cf50f7c26fdf00000000"/>
 		<Metadata name="Constant.ТокенAPIБиблиотеки" id="756fa660-4051-47b5-ba12-cab7d470a9a3" configVersion="63b179c892243f4d98d5fd14fc7cb68200000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки" id="56bc04c9-0300-4c5d-bf5c-039cbc5dc1cd" configVersion="4069f37b857c49469f7739fd66465d0600000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма" id="2810483d-e6da-4217-b9b4-f404cc054cc7" configVersion="8c23fc19790aae4d9defdac0b85b3f5d00000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма.Form" id="2810483d-e6da-4217-b9b4-f404cc054cc7.0" configVersion="80400cc5afa1c04eaef0ef08d68afa3c00000000"/>
 		<Metadata name="DataProcessor.ТестовыеДанные" id="84c0241d-b738-45b3-8e89-67f46234d558" configVersion="6edb3b55fc056d4e95f550be29d4f3dd00000000"/>
 		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма" id="a88b9f88-0843-44f7-a045-ae59180fbd68" configVersion="42afa05eb3b6bf4287e305840bbd781c00000000"/>
 		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма.Form" id="a88b9f88-0843-44f7-a045-ae59180fbd68.0" configVersion="5e8d89eedcc305429429dc5c10d8b13e00000000"/>
@@ -54,6 +58,6 @@
 		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d.0" configVersion="7f67b06483d35e419d1ce4cce7fe813500000000"/>
 		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="3132ebed0996de4dbb76a67b6738527700000000"/>
 		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="01fca5165ab2954fbc0e1df02b2d1fb700000000"/>
-		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="f2f488cf8e005648bfe84c3d5e9513da00000000"/>
+		<Metadata name="Subsystem.Отчетность" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="5083d23341e11b49bdd15a16a49a8cef00000000"/>
 	</ConfigVersions>
 </ConfigDumpInfo>
