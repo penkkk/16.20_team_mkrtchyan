@@ -9,8 +9,10 @@ import (
 	"opd/internal/config"
 	authhandler "opd/internal/handler/auth"
 	bookhandler "opd/internal/handler/book"
+	"opd/internal/handler/integration"
 	"opd/internal/handler/middleware"
 	"opd/internal/repository"
+	integrationrepo "opd/internal/repository/integration"
 	"opd/internal/service"
 	authservice "opd/internal/service/auth"
 	bookservice "opd/internal/service/book"
@@ -112,6 +114,7 @@ func main() {
 		v1 := api.Group("/v1")
 		authHandler.RegisterRoutes(v1, authRequired)
 		bookHandler.RegisterRoutes(v1, authRequired, adminRequired)
+		integration.RegisterRoutes(v1, integrationrepo.New(db), cfg.Integration1CToken)
 	}
 
 	router.GET("/ping", func(c *gin.Context) {

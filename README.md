@@ -29,3 +29,9 @@ curl http://whoami.localhost
 curl -fsS http://localhost/ping
 curl -fsS -o /dev/null http://localhost/
 ```
+
+### Обмен с 1С
+
+Задайте один сервисный токен в `backend/.env` (`INTEGRATION_1C_TOKEN`) и в константе 1С `ТокенAPIБиблиотеки`. В 1С укажите адрес API с путём `/api/v1/integration/1c`. Под этим путём доступны `GET /books`, `GET /reader-opens` и `GET /users`. Запросы передают токен в заголовке `Authorization: Bearer …`.
+
+Клиент читалки получает книгу через `GET /api/v1/books/:id/read` с пользовательским JWT. После успешной передачи файла Go сохраняет открытие. Книги с доступом по подписке доступны до конца даты `auth.users.subscription_expires_at` включительно по UTC.

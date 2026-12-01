@@ -22,6 +22,7 @@ type Config struct {
 	JWTIssuer               string
 	JWTAudience             string
 	RedisURL                string
+	Integration1CToken      string
 	GoogleOAuthClientID     string
 	YandexOAuthClientID     string
 	YandexOAuthClientSecret string
@@ -59,6 +60,7 @@ func Load() (Config, error) {
 		AppPublicURL:            strings.TrimRight(strings.TrimSpace(os.Getenv("APP_PUBLIC_URL")), "/"),
 		DataBaseURL:             os.Getenv("DATABASE_URL"),
 		RedisURL:                os.Getenv("REDIS_URL"),
+		Integration1CToken:      strings.TrimSpace(os.Getenv("INTEGRATION_1C_TOKEN")),
 		JWTSecret:               jwtSecret,
 		JWTIssuer:               jwtIssuer,
 		JWTAudience:             jwtAudience,
