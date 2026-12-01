@@ -535,6 +535,7 @@ func userResponseFromService(user authservice.User) UserResponse {
 		TgUsername: user.TgUsername,
 		Name:       user.Name,
 		Surname:    user.Surname,
+		Role:       user.Role,
 	}
 }
 

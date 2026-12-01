@@ -4,6 +4,7 @@ import { BookOpenText, LogOut } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { currentUserQueryKey, getCurrentUser, logout } from '@/features/auth/api/auth-api'
+import { subscriptionRequest } from '@/features/subscription/api/subscription-api'
 
 export const Route = createFileRoute('/profile')({
   component: ProfileRoute,
@@ -17,6 +18,17 @@ function ProfileRoute() {
     queryFn: getCurrentUser,
     retry: false,
     staleTime: 0,
+  })
+  const subscriptionKey = ['subscription', userQuery.data?.id] as const
+  const subscriptionQuery = useQuery({
+    queryKey: subscriptionKey,
+    queryFn: () => subscriptionRequest(),
+    enabled: !!userQuery.data,
+    staleTime: 0,
+  })
+  const subscriptionMutation = useMutation({
+    mutationFn: (method: 'POST' | 'DELETE') => subscriptionRequest(method),
+    onSuccess: (subscription) => queryClient.setQueryData(subscriptionKey, subscription),
   })
   const logoutMutation = useMutation({
     mutationFn: logout,
@@ -76,6 +88,23 @@ function ProfileRoute() {
             <dd className="mt-1 font-medium text-foreground">{user.email}</dd>
           </div>
         </dl>
+
+        <section className="mt-8 rounded-xl border border-border p-5" aria-labelledby="subscription-title">
+          <h2 id="subscription-title" className="font-heading text-lg">Тестовая подписка</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Доступ к книгам по подписке на 30 дней. Оплата не требуется.</p>
+          {subscriptionQuery.isPending ? <p className="mt-3 text-sm">Загружаем статус...</p> : subscriptionQuery.isError ? (
+            <div className="mt-3 text-sm" role="alert">Не удалось загрузить подписку. <Button variant="outline" onClick={() => void subscriptionQuery.refetch()}>Повторить</Button></div>
+          ) : (
+            <>
+              <p className="mt-3 text-sm">{subscriptionQuery.data?.active ? `Активна до ${new Date(subscriptionQuery.data.expires_at!).toLocaleDateString('ru-RU')}` : 'Не активна'}</p>
+              <Button className="mt-4" variant={subscriptionQuery.data?.active ? 'outline' : 'default'} disabled={subscriptionMutation.isPending} onClick={() => subscriptionMutation.mutate(subscriptionQuery.data?.active ? 'DELETE' : 'POST')}>
+                {subscriptionMutation.isPending ? 'Сохраняем...' : subscriptionQuery.data?.active ? 'Отменить подписку' : 'Активировать подписку'}
+              </Button>
+              {subscriptionQuery.data?.active && <p className="mt-2 text-xs text-muted-foreground">При отмене доступ прекращается сразу.</p>}
+            </>
+          )}
+          {subscriptionMutation.isError && <p className="mt-3 text-sm text-destructive" role="alert">{subscriptionMutation.error.message}</p>}
+        </section>
 
         {logoutMutation.isError ? (
           <p className="mt-6 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">

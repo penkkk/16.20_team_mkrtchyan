@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 
+	"opd/internal/db"
+
 	"github.com/jackc/pgx/v5"
 )
 
@@ -20,9 +22,11 @@ type CreateInput struct {
 }
 
 func (r *PostgresRepository) Create(ctx context.Context, input CreateInput) (string, error) {
-	var id string
-	err := r.db.QueryRow(ctx, `INSERT INTO books (title, author, description, access_level, level, topic, book_key, cover_key, book_filename) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id::text`, input.Title, input.Author, input.Description, input.AccessLevel, input.Level, input.Topic, input.BookKey, input.CoverKey, input.BookFilename).Scan(&id)
-	return id, err
+	return r.queries.CreateBook(ctx, db.CreateBookParams{
+		Title: input.Title, Author: input.Author, Description: input.Description,
+		AccessLevel: input.AccessLevel, Level: input.Level, Topic: input.Topic,
+		BookKey: input.BookKey, CoverKey: input.CoverKey, BookFilename: input.BookFilename,
+	})
 }
 
 type ListInput struct {
@@ -43,27 +47,15 @@ type Book struct {
 }
 
 func (r *PostgresRepository) List(ctx context.Context, input ListInput) ([]Book, error) {
-	rows, err := r.db.Query(ctx, `
-  SELECT id::text, title, author, description, access_level, level, topic
-  FROM books
-  WHERE ($3 = '' OR strpos(lower(title), lower($3)) > 0 OR strpos(lower(author), lower($3)) > 0 OR strpos(lower(topic), lower($3)) > 0)
-    AND ($4 = '' OR lower(topic) = lower($4))
-  ORDER BY created_at DESC, id DESC
-  LIMIT $1 OFFSET $2`, input.Limit, input.Offset, input.Search, input.Topic)
+	rows, err := r.queries.ListBooks(ctx, db.ListBooksParams{
+		Search: input.Search, Topic: input.Topic, PageLimit: int64(input.Limit), PageOffset: int64(input.Offset),
+	})
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	books := make([]Book, 0)
-	for rows.Next() {
-		var book Book
-		if err := rows.Scan(&book.ID, &book.Title, &book.Author, &book.Description, &book.AccessLevel, &book.Level, &book.Topic); err != nil {
-			return nil, err
-		}
-		books = append(books, book)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
+	books := make([]Book, 0, len(rows))
+	for _, row := range rows {
+		books = append(books, Book{ID: row.ID, Title: row.Title, Author: row.Author, Description: row.Description, AccessLevel: row.AccessLevel, Level: row.Level, Topic: row.Topic})
 	}
 	return books, nil
 }
@@ -71,6 +63,7 @@ func (r *PostgresRepository) List(ctx context.Context, input ListInput) ([]Book,
 var ErrNotFound = errors.New("book not found")
 
 type StoredBook struct {
+	AccessLevel  string
 	Title        string
 	BookKey      string
 	CoverKey     string
@@ -78,20 +71,22 @@ type StoredBook struct {
 }
 
 func (r *PostgresRepository) Get(ctx context.Context, id string) (StoredBook, error) {
-	var book StoredBook
-	err := r.db.QueryRow(ctx, `SELECT title, book_key, cover_key, book_filename FROM books WHERE id = $1::uuid`, id).Scan(&book.Title, &book.BookKey, &book.CoverKey, &book.BookFilename)
+	row, err := r.queries.GetBook(ctx, id)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return StoredBook{}, ErrNotFound
 	}
-	return book, err
+	if err != nil {
+		return StoredBook{}, err
+	}
+	return StoredBook{Title: row.Title, BookKey: row.BookKey, CoverKey: row.CoverKey, BookFilename: row.BookFilename, AccessLevel: row.AccessLevel}, nil
 }
 
 func (r *PostgresRepository) Delete(ctx context.Context, id string) error {
-	result, err := r.db.Exec(ctx, `DELETE FROM books WHERE id = $1::uuid`, id)
+	affected, err := r.queries.DeleteBook(ctx, id)
 	if err != nil {
 		return err
 	}
-	if result.RowsAffected() == 0 {
+	if affected == 0 {
 		return ErrNotFound
 	}
 	return nil

@@ -88,9 +88,9 @@ func TestRegisterHTTP(t *testing.T) {
 
 func TestMeHTTP(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	service := &accountService{meResult: authservice.User{ID: "user-1", Username: "alice"}}
+	service := &accountService{meResult: authservice.User{ID: "user-1", Username: "alice", Role: "admin"}}
 	response := accountRequest(t, service, "user-1", http.MethodGet, "/api/v1/me", "")
-	if response.Code != http.StatusOK || service.meInput.UserID != "user-1" || !strings.Contains(response.Body.String(), `"username":"alice"`) {
+	if response.Code != http.StatusOK || service.meInput.UserID != "user-1" || !strings.Contains(response.Body.String(), `"username":"alice"`) || !strings.Contains(response.Body.String(), `"role":"admin"`) {
 		t.Fatalf("unexpected profile response: status=%d, body=%s", response.Code, response.Body.String())
 	}
 	response = accountRequest(t, &accountService{}, "", http.MethodGet, "/api/v1/me", "")

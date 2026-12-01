@@ -277,6 +277,7 @@ func userFromRepository(user authrepo.User) User {
 		TgUsername: user.TgUsername,
 		Name:       user.Name,
 		Surname:    user.Surname,
+		Role:       user.Role,
 	}
 }
 

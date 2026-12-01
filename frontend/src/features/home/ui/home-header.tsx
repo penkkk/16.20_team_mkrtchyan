@@ -42,12 +42,12 @@ export function HomeHeader() {
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <Link
+          {userQuery.data?.role === 'admin' && <Link
             className="hidden px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
             to="/admin"
           >
-            Админка · демо
-          </Link>
+            Админка
+          </Link>}
           <Button
             aria-label="Уведомления"
             className="hidden text-muted-foreground hover:text-foreground sm:inline-flex"
@@ -65,13 +65,13 @@ export function HomeHeader() {
             {userQuery.data ? 'Профиль' : 'Войти'}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
-          <Link
-            aria-label="Админка, демо"
+          {userQuery.data?.role === 'admin' && <Link
+            aria-label="Админка"
             className="grid size-8 place-items-center text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
             to="/admin"
           >
             <LibraryBig aria-hidden="true" className="size-5" />
-          </Link>
+          </Link>}
         </div>
       </div>
     </header>
