@@ -44,6 +44,7 @@ func TestListRoute(t *testing.T) {
 		status     int
 		calls      int
 	}{
+		{"public catalog", "/api/v1/books?search=go", 401, 200, 1},
 		{"valid", "/api/v1/admin/books?limit=10&offset=20&search=go&topic=Go", 0, 200, 1},
 		{"invalid limit", "/api/v1/admin/books?limit=101", 0, 400, 0},
 		{"invalid offset", "/api/v1/admin/books?offset=-1", 0, 400, 0},

@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { ArrowRight, BookOpenText } from 'lucide-react'
 import { type CarouselApi } from "@/components/ui/carousel"
 
@@ -118,10 +118,9 @@ export function Featured() {
                           {book.description}
                         </p>
                       </div>
-                      <Button aria-label={`Подробнее о книге «${book.title}»`} className="h-11 w-fit px-5 text-base" type="button">
-                        Подробнее
-                        <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5" />
-                      </Button>
+                      <a aria-label={`Найти книгу «${book.title}» в каталоге`} className={buttonVariants({ className: 'h-11 w-fit px-5 text-base' })} href={`/catalog?${new URLSearchParams({ q: book.title })}`}>
+                        Найти в каталоге <ArrowRight aria-hidden="true" className="size-4" />
+                      </a>
                     </div>
                   </CardContent>
                 </Card>
