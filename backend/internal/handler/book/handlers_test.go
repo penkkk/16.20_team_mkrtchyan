@@ -10,18 +10,58 @@ import (
 	"strings"
 	"testing"
 
+	"opd/internal/handler/middleware"
 	bookservice "opd/internal/service/book"
 
 	"github.com/gin-gonic/gin"
 )
 
 type fakeService struct {
+	readerErr     error
+	recorded      [2]string
 	downloadTitle string
 	uploadInput   bookservice.UploadInput
 	bookBytes     []byte
 	coverBytes    []byte
 	input         bookservice.ListInput
+	readerSize    int64
 	calls         int
+}
+
+func (s *fakeService) Open(context.Context, string, string) (bookservice.DownloadResult, error) {
+	return bookservice.DownloadResult{
+		Body: io.NopCloser(strings.NewReader("content")), ContentType: pdfMIME, Size: s.readerSize,
+	}, s.readerErr
+}
+
+func (s *fakeService) RecordOpen(_ context.Context, id, userID string) error {
+	s.recorded = [2]string{id, userID}
+	return nil
+}
+
+func TestRecordSuccessfulRead(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	const id = "01234567-89ab-cdef-0123-456789abcdef"
+	for _, tt := range []struct {
+		err      error
+		recorded [2]string
+		size     int64
+		status   int
+	}{
+		{nil, [2]string{id, "reader"}, 7, http.StatusOK},
+		{nil, [2]string{}, 8, http.StatusOK},
+		{bookservice.ErrSubscriptionRequired, [2]string{}, 7, http.StatusForbidden},
+	} {
+		service := &fakeService{readerSize: tt.size, readerErr: tt.err}
+		router := gin.New()
+		auth := func(c *gin.Context) { c.Set(middleware.UserIDKey, "reader") }
+		NewHandler(service).RegisterRoutes(router.Group("/api/v1"), auth, auth)
+		response := httptest.NewRecorder()
+		router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/books/"+id+"/read", nil))
+		if response.Code != tt.status || service.recorded != tt.recorded {
+			t.Fatalf("size %d: status %d, event %v", tt.size, response.Code, service.recorded)
+		}
+	}
 }
 
 func (s *fakeService) Upload(_ context.Context, input bookservice.UploadInput) (bookservice.UploadResult, error) {

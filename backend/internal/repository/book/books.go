@@ -70,6 +70,26 @@ type StoredBook struct {
 	BookFilename string
 }
 
+func (r *PostgresRepository) GetForReader(ctx context.Context, id, userID string) (StoredBook, bool, error) {
+	row, err := r.queries.GetBookForReader(ctx, db.GetBookForReaderParams{BookID: id, UserID: userID})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return StoredBook{}, false, ErrNotFound
+	}
+	if err != nil {
+		return StoredBook{}, false, err
+	}
+	return StoredBook{
+		Title:        row.Title,
+		BookKey:      row.BookKey,
+		CoverKey:     row.CoverKey,
+		BookFilename: row.BookFilename,
+	}, row.Allowed, nil
+}
+
+func (r *PostgresRepository) RecordOpen(ctx context.Context, id, userID string) error {
+	return r.queries.RecordReaderOpen(ctx, db.RecordReaderOpenParams{BookID: id, UserID: userID})
+}
+
 func (r *PostgresRepository) Get(ctx context.Context, id string) (StoredBook, error) {
 	row, err := r.queries.GetBook(ctx, id)
 	if errors.Is(err, pgx.ErrNoRows) {

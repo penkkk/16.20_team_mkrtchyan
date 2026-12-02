@@ -4,6 +4,8 @@ import "github.com/gin-gonic/gin"
 
 func (h *Handler) RegisterRoutes(router *gin.RouterGroup, authRequired, adminRequired gin.HandlerFunc) {
 	router.GET("/books", h.list)
+	router.GET("/books/:id/read", authRequired, h.read)
+
 	admin := router.Group("/admin")
 
 	admin.GET("/books", authRequired, adminRequired, h.list)

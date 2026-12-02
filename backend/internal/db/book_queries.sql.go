@@ -82,6 +82,43 @@ func (q *Queries) GetBook(ctx context.Context, bookID string) (GetBookRow, error
 	return i, err
 }
 
+const getBookForReader = `-- name: GetBookForReader :one
+SELECT b.title, b.book_key, b.cover_key, b.book_filename,
+       (b.access_level = 'free'
+        OR COALESCE(s.cancelled_at IS NULL AND s.expires_at > now(), false))::boolean AS allowed
+FROM books b
+LEFT JOIN subscriptions s ON s.user_id = $1::text::uuid
+WHERE b.id = $2::text::uuid
+`
+
+type GetBookForReaderParams struct {
+	UserID string
+	BookID string
+}
+
+type GetBookForReaderRow struct {
+	Title        string
+	BookKey      string
+	CoverKey     string
+	BookFilename string
+	Allowed      bool
+}
+
+// A subscription grants access while it is not cancelled and not expired,
+// the same rule as the subscription service.
+func (q *Queries) GetBookForReader(ctx context.Context, arg GetBookForReaderParams) (GetBookForReaderRow, error) {
+	row := q.db.QueryRow(ctx, getBookForReader, arg.UserID, arg.BookID)
+	var i GetBookForReaderRow
+	err := row.Scan(
+		&i.Title,
+		&i.BookKey,
+		&i.CoverKey,
+		&i.BookFilename,
+		&i.Allowed,
+	)
+	return i, err
+}
+
 const listBooks = `-- name: ListBooks :many
 SELECT id::text, title, author, description, access_level, level, topic
 FROM books
@@ -139,4 +176,22 @@ func (q *Queries) ListBooks(ctx context.Context, arg ListBooksParams) ([]ListBoo
 		return nil, err
 	}
 	return items, nil
+}
+
+const recordReaderOpen = `-- name: RecordReaderOpen :exec
+WITH writer AS MATERIALIZED (SELECT pg_advisory_xact_lock('reader_opens'::regclass::oid::bigint))
+INSERT INTO reader_opens (book_id, user_id)
+SELECT $1::text::uuid, $2::text::uuid
+FROM writer
+`
+
+type RecordReaderOpenParams struct {
+	BookID string
+	UserID string
+}
+
+// Serialize writers before assigning IDs so a later ID cannot commit first.
+func (q *Queries) RecordReaderOpen(ctx context.Context, arg RecordReaderOpenParams) error {
+	_, err := q.db.Exec(ctx, recordReaderOpen, arg.BookID, arg.UserID)
+	return err
 }

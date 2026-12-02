@@ -20,6 +20,7 @@ const (
 	maxUploadSize = 100 << 20
 	errorKey      = "error"
 	uploadFailed  = "upload failed"
+	invalidBookID = "invalid book id"
 )
 
 func (h *Handler) upload(c *gin.Context) {
@@ -136,7 +137,7 @@ var uuidPattern = regexp.MustCompile(`(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[
 func (h *Handler) download(c *gin.Context) {
 	id := c.Param("id")
 	if !uuidPattern.MatchString(id) {
-		c.JSON(http.StatusBadRequest, gin.H{errorKey: "invalid book id"})
+		c.JSON(http.StatusBadRequest, gin.H{errorKey: invalidBookID})
 		return
 	}
 	result, err := h.service.Download(c.Request.Context(), id)
@@ -158,7 +159,7 @@ func (h *Handler) download(c *gin.Context) {
 func (h *Handler) delete(c *gin.Context) {
 	id := c.Param("id")
 	if !uuidPattern.MatchString(id) {
-		c.JSON(http.StatusBadRequest, gin.H{errorKey: "invalid book id"})
+		c.JSON(http.StatusBadRequest, gin.H{errorKey: invalidBookID})
 		return
 	}
 	if err := h.service.Delete(c.Request.Context(), id); err != nil {
