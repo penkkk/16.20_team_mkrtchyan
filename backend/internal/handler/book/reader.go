@@ -18,7 +18,7 @@ import (
 func (h *Handler) read(c *gin.Context) {
 	id := c.Param("id")
 	if !uuidPattern.MatchString(id) {
-		c.JSON(http.StatusBadRequest, gin.H{errorKey: "invalid book id"})
+		c.JSON(http.StatusBadRequest, gin.H{errorKey: invalidBookID})
 		return
 	}
 	userID := c.GetString(middleware.UserIDKey)

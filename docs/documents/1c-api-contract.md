@@ -125,10 +125,10 @@
 | `id` | string (UUID) | да | `auth.users.id` |
 | `display_name` | string | да | `name` и `surname` через пробел, а если они пустые — `username`. До 100 символов |
 | `registered_at` | string (дата-время) | да | `auth.users.created_at` |
-| `subscription.status` | `"active"` \| `"inactive"` | да | текущий статус |
-| `subscription.expires_at` | string (дата) \| null | нет | дата окончания, `null`, если подписки не было |
+| `subscription.status` | `"active"` \| `"inactive"` | да | `active`, если в `subscriptions` есть запись с `cancelled_at IS NULL` и `expires_at > now()` — то же правило, что у сервиса подписок |
+| `subscription.expires_at` | string (дата, UTC) \| null | нет | дата, когда доступ заканчивается: `subscriptions.expires_at`, а для отменённой подписки — дата отмены; `null`, если подписки не было |
 
-Полей подписки в `auth.users` пока нет, они появятся в SUB-01. Администраторов (`role = 'admin'`) отдавать тоже: отчёт отберёт их сам, если понадобится.
+Подписка хранится только в таблице `subscriptions`, в `auth.users` её полей нет. Администраторов (`role = 'admin'`) отдавать тоже: отчёт отберёт их сам, если понадобится.
 
 ---
 

@@ -18,13 +18,13 @@ import (
 
 type fakeService struct {
 	readerErr     error
-	readerSize    int64
 	recorded      [2]string
 	downloadTitle string
 	uploadInput   bookservice.UploadInput
 	bookBytes     []byte
 	coverBytes    []byte
 	input         bookservice.ListInput
+	readerSize    int64
 	calls         int
 }
 
@@ -44,13 +44,13 @@ func TestRecordSuccessfulRead(t *testing.T) {
 	const id = "01234567-89ab-cdef-0123-456789abcdef"
 	for _, tt := range []struct {
 		err      error
+		recorded [2]string
 		size     int64
 		status   int
-		recorded [2]string
 	}{
-		{nil, 7, http.StatusOK, [2]string{id, "reader"}},
-		{nil, 8, http.StatusOK, [2]string{}},
-		{bookservice.ErrSubscriptionRequired, 7, http.StatusForbidden, [2]string{}},
+		{nil, [2]string{id, "reader"}, 7, http.StatusOK},
+		{nil, [2]string{}, 8, http.StatusOK},
+		{bookservice.ErrSubscriptionRequired, [2]string{}, 7, http.StatusForbidden},
 	} {
 		service := &fakeService{readerSize: tt.size, readerErr: tt.err}
 		router := gin.New()

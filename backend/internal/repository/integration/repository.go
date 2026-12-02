@@ -66,14 +66,19 @@ func (r *Repository) ReaderOpens(ctx context.Context, afterID int64, limit int) 
 }
 
 func (r *Repository) Users(ctx context.Context) ([]User, error) {
+	// A subscription is active while it is not cancelled and not expired, the same
+	// rule as the subscription service. expires_at is the date access actually ends:
+	// the cancellation date for a subscription cancelled early.
 	rows, err := r.db.Query(ctx, `
-		SELECT id::text,
-		       left(coalesce(nullif(concat_ws(' ', nullif(btrim(name), ''), nullif(btrim(surname), '')), ''), username), 100),
-		       created_at,
-		       CASE WHEN subscription_expires_at >= (now() AT TIME ZONE 'UTC')::date
+		SELECT u.id::text,
+		       left(coalesce(nullif(concat_ws(' ', nullif(btrim(u.name), ''), nullif(btrim(u.surname), '')), ''), u.username), 100),
+		       u.created_at,
+		       CASE WHEN s.cancelled_at IS NULL AND s.expires_at > now()
 		            THEN 'active' ELSE 'inactive' END,
-		       to_char(subscription_expires_at, 'YYYY-MM-DD')
-		FROM auth.users ORDER BY id`)
+		       to_char((least(s.expires_at, s.cancelled_at) AT TIME ZONE 'UTC')::date, 'YYYY-MM-DD')
+		FROM auth.users u
+		LEFT JOIN subscriptions s ON s.user_id = u.id
+		ORDER BY u.id`)
 	if err != nil {
 		return nil, err
 	}

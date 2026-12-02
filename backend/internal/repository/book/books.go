@@ -71,26 +71,23 @@ type StoredBook struct {
 }
 
 func (r *PostgresRepository) GetForReader(ctx context.Context, id, userID string) (StoredBook, bool, error) {
-	var book StoredBook
-	var allowed bool
-	err := r.db.QueryRow(ctx, `
-		SELECT b.title, b.book_key, b.cover_key, b.book_filename,
-		       b.access_level = 'free' OR COALESCE(u.subscription_expires_at >= (now() AT TIME ZONE 'UTC')::date, false)
-		FROM books b JOIN auth.users u ON u.id = $2::uuid
-		WHERE b.id = $1::uuid`, id, userID).Scan(&book.Title, &book.BookKey, &book.CoverKey, &book.BookFilename, &allowed)
+	row, err := r.queries.GetBookForReader(ctx, db.GetBookForReaderParams{BookID: id, UserID: userID})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return StoredBook{}, false, ErrNotFound
 	}
-	return book, allowed, err
+	if err != nil {
+		return StoredBook{}, false, err
+	}
+	return StoredBook{
+		Title:        row.Title,
+		BookKey:      row.BookKey,
+		CoverKey:     row.CoverKey,
+		BookFilename: row.BookFilename,
+	}, row.Allowed, nil
 }
 
 func (r *PostgresRepository) RecordOpen(ctx context.Context, id, userID string) error {
-	// Serialize writers before assigning IDs so a later ID cannot commit first.
-	_, err := r.db.Exec(ctx, `
-		WITH writer AS MATERIALIZED (SELECT pg_advisory_xact_lock('reader_opens'::regclass::oid::bigint))
-		INSERT INTO reader_opens (book_id, user_id)
-		SELECT $1::uuid, $2::uuid FROM writer`, id, userID)
-	return err
+	return r.queries.RecordReaderOpen(ctx, db.RecordReaderOpenParams{BookID: id, UserID: userID})
 }
 
 func (r *PostgresRepository) Get(ctx context.Context, id string) (StoredBook, error) {
