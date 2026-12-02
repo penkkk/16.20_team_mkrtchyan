@@ -17,3 +17,20 @@ FROM books WHERE id = sqlc.arg(book_id)::text::uuid;
 
 -- name: DeleteBook :execrows
 DELETE FROM books WHERE id = sqlc.arg(book_id)::text::uuid;
+
+-- name: GetBookForReader :one
+-- A subscription grants access while it is not cancelled and not expired,
+-- the same rule as the subscription service.
+SELECT b.title, b.book_key, b.cover_key, b.book_filename,
+       (b.access_level = 'free'
+        OR COALESCE(s.cancelled_at IS NULL AND s.expires_at > now(), false))::boolean AS allowed
+FROM books b
+LEFT JOIN subscriptions s ON s.user_id = sqlc.arg(user_id)::text::uuid
+WHERE b.id = sqlc.arg(book_id)::text::uuid;
+
+-- name: RecordReaderOpen :exec
+-- Serialize writers before assigning IDs so a later ID cannot commit first.
+WITH writer AS MATERIALIZED (SELECT pg_advisory_xact_lock('reader_opens'::regclass::oid::bigint))
+INSERT INTO reader_opens (book_id, user_id)
+SELECT sqlc.arg(book_id)::text::uuid, sqlc.arg(user_id)::text::uuid
+FROM writer;

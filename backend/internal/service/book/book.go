@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"log"
 	"time"
@@ -70,6 +71,27 @@ func (s *bookService) Download(ctx context.Context, id string) (DownloadResult, 
 	if err != nil {
 		return DownloadResult{}, fmt.Errorf("get book: %w", err)
 	}
+	return s.download(ctx, book)
+}
+
+var ErrSubscriptionRequired = errors.New("active subscription required")
+
+func (s *bookService) Open(ctx context.Context, id, userID string) (DownloadResult, error) {
+	book, allowed, err := s.repo.GetForReader(ctx, id, userID)
+	if err != nil {
+		return DownloadResult{}, fmt.Errorf("get reader access: %w", err)
+	}
+	if !allowed {
+		return DownloadResult{}, ErrSubscriptionRequired
+	}
+	return s.download(ctx, book)
+}
+
+func (s *bookService) RecordOpen(ctx context.Context, id, userID string) error {
+	return s.repo.RecordOpen(ctx, id, userID)
+}
+
+func (s *bookService) download(ctx context.Context, book bookrepo.StoredBook) (DownloadResult, error) {
 	body, contentType, size, err := s.storage.Get(ctx, s.booksBucket, book.BookKey)
 	if err != nil {
 		return DownloadResult{}, fmt.Errorf("download book: %w", err)

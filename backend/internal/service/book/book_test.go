@@ -131,6 +131,18 @@ func TestListPagination(t *testing.T) {
 func (r *fakeRepository) Get(_ context.Context, _ string) (bookrepo.StoredBook, error) {
 	return r.stored, r.getErr
 }
+func (r *fakeRepository) GetForReader(context.Context, string, string) (bookrepo.StoredBook, bool, error) {
+	return r.stored, false, r.getErr
+}
+func (r *fakeRepository) RecordOpen(context.Context, string, string) error { return nil }
+
+func TestOpenRequiresSubscription(t *testing.T) {
+	service := NewBookService(&fakeRepository{}, nil, testBooksBucket, testCoversBucket)
+	if _, err := service.Open(context.Background(), "book", "user"); !errors.Is(err, ErrSubscriptionRequired) {
+		t.Fatalf("open without access: %v", err)
+	}
+}
+
 func (r *fakeRepository) Delete(_ context.Context, _ string) error {
 	r.deleteCalls++
 	return r.deleteErr

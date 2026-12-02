@@ -63,6 +63,13 @@ type Book struct {
 	BookFilename string
 }
 
+type ReaderOpen struct {
+	ID       int64
+	BookID   pgtype.UUID
+	UserID   pgtype.UUID
+	OpenedAt pgtype.Timestamptz
+}
+
 type Subscription struct {
 	UserID      pgtype.UUID
 	StartsAt    pgtype.Timestamptz
