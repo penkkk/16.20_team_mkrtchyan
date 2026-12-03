@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 
 const navigationItems = [
-  { label: 'Каталог', href: '#catalog' },
+  { label: 'Каталог', href: '/catalog' },
   { label: 'Подборки', href: '#collections' },
   { label: 'О библиотеке', href: '#about' },
 ]
