@@ -1,5 +1,6 @@
 import { HeroSearch } from "./home-hero-search";
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 const quickTopics = ['React', 'Python', 'DevOps', 'Алгоритмы', 'Базы данных']
@@ -63,24 +64,33 @@ export function HomeHero() {
           Популярные темы:
         </span>
         {quickTopics.map((topic) => (
-          <a
+          <Link
             className="pixel-button border border-border bg-muted px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
-            href={`/catalog?${new URLSearchParams({ q: topic }).toString()}`}
             key={topic}
+            search={{ q: topic }}
+            to="/catalog"
           >
             {topic}
-          </a>
+          </Link>
         ))}
       </div>
-      <a
-        className="group mt-12 inline-flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        href="#featured"
-      >
-        Популярные книги
-        <span className="grid size-6 place-items-center rounded-full border border-border bg-muted transition-transform duration-200 group-hover:translate-y-1">
-          <ArrowDown aria-hidden="true" className="size-3.5" />
-        </span>
-      </a>      
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
+        <a
+          className="group inline-flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          href="#featured"
+        >
+          Популярные книги
+          <span className="grid size-6 place-items-center rounded-full border border-border bg-muted transition-transform duration-200 group-hover:translate-y-1">
+            <ArrowDown aria-hidden="true" className="size-3.5" />
+          </span>
+        </a>
+        <Link
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          to="/about"
+        >
+          О библиотеке <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
     </section>
     
   )
