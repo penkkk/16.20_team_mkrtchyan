@@ -7,12 +7,6 @@ import { currentUserQueryKey, getCurrentUser } from '@/features/auth/api/auth-ap
 import { cn } from '@/lib/utils'
 
 
-const navigationItems = [
-  { label: 'Каталог', href: '/catalog' },
-  { label: 'Подборки', href: '#collections' },
-  { label: 'О библиотеке', href: '#about' },
-]
-
 export function HomeHeader() {
   const userQuery = useQuery({ queryKey: currentUserQueryKey, queryFn: getCurrentUser, retry: false })
 
@@ -30,15 +24,26 @@ export function HomeHeader() {
         </Link>
 
         <nav aria-label="Основная навигация" className="hidden items-center gap-1 md:flex">
-          {navigationItems.map(({ label, href }) => (
-            <a
-              className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              href={href}
-              key={href}
-            >
-              {label}
-            </a>
-          ))}
+          <Link
+            className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            to="/catalog"
+          >
+            Каталог
+          </Link>
+          <Link
+            className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            hash="featured"
+            to="/"
+          >
+            Популярное
+          </Link>
+          <Link
+            activeProps={{ 'aria-current': 'page', className: 'text-foreground' }}
+            className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            to="/about"
+          >
+            О библиотеке
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1.5">
