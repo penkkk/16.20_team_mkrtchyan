@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { buttonVariants } from '@/components/ui/button'
+import { Link } from '@tanstack/react-router'
 import { ArrowRight, BookOpenText } from 'lucide-react'
 import { type CarouselApi } from "@/components/ui/carousel"
 
@@ -118,9 +119,9 @@ export function Featured() {
                           {book.description}
                         </p>
                       </div>
-                      <a aria-label={`Найти книгу «${book.title}» в каталоге`} className={buttonVariants({ className: 'h-11 w-fit px-5 text-base' })} href={`/catalog?${new URLSearchParams({ q: book.title })}`}>
+                      <Link aria-label={`Найти книгу «${book.title}» в каталоге`} className={buttonVariants({ className: 'h-11 w-fit px-5 text-base' })} search={{ q: book.title }} to="/catalog">
                         Найти в каталоге <ArrowRight aria-hidden="true" className="size-4" />
-                      </a>
+                      </Link>
                     </div>
                   </CardContent>
                 </Card>

@@ -4,6 +4,15 @@
 @import "@fontsource-variable/geist";
 @import "./styles/tokens.css";
 
+/* GNF by Nytrock: https://www.1001fonts.com/gnf-font.html (FFC license). */
+@font-face {
+  font-family: 'GNF';
+  src: url('/fonts/GNF.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @layer base {

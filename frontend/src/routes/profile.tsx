@@ -90,8 +90,8 @@ function ProfileRoute() {
         </dl>
 
         <section className="mt-8 rounded-xl border border-border p-5" aria-labelledby="subscription-title">
-          <h2 id="subscription-title" className="font-heading text-lg">Тестовая подписка</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Доступ к книгам по подписке на 30 дней. Оплата не требуется.</p>
+          <h2 id="subscription-title" className="font-heading text-lg">Подписка</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Управление доступом к книгам по подписке.</p>
           {subscriptionQuery.isPending ? <p className="mt-3 text-sm">Загружаем статус...</p> : subscriptionQuery.isError ? (
             <div className="mt-3 text-sm" role="alert">Не удалось загрузить подписку. <Button variant="outline" onClick={() => void subscriptionQuery.refetch()}>Повторить</Button></div>
           ) : (

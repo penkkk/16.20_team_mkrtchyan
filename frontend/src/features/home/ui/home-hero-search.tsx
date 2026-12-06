@@ -1,4 +1,6 @@
 import { Search } from 'lucide-react'
+import { useNavigate } from '@tanstack/react-router'
+import type { FormEvent } from 'react'
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,11 +9,18 @@ import {
 
 
 export function HeroSearch() {
+    const navigate = useNavigate()
+
+    function submit(event: FormEvent<HTMLFormElement>) {
+      event.preventDefault()
+      const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
+      void navigate({ to: '/catalog', search: query ? { q: query } : {} })
+    }
+
     return (
     <form
-      action="/catalog"
       className="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-3 sm:flex-row justify-center"
-      method="get"
+      onSubmit={submit}
     >  
     <InputGroup className="h-12 pixel-frame outline-0" >
       <InputGroupInput placeholder="Искать книгу..." name='q' className='ml-1'/>
