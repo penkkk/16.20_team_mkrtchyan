@@ -1,75 +1,53 @@
-# React + TypeScript + Vite
+# ITLib — фронтенд
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, TypeScript, Vite, TanStack Router и TanStack Query. Команды запускаются из `frontend`.
 
-Currently, two official plugins are available:
+## Разработка
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Запросы `/api` проксируются на `http://localhost`. Для другого адреса:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+FRONTEND_API_PROXY_TARGET=http://localhost:8080 bun run dev
 ```
+
+## Проверки
+
+```sh
+bun run lint
+bun run build
+bunx playwright install chromium
+bun run test
+```
+
+TypeScript проверяется в строгом режиме. Playwright сам запускает Vite на `127.0.0.1:4180` и подменяет все запросы `/api/v1/**`: для тестов не нужны бекенд, учётная запись или настоящие книги. Покрыты вход и регистрация с возвратом к книге, переключение пароля, OAuth-адрес, поиск и пагинация с историей браузера, обновление каталога после загрузки и удаления, мобильное меню, 404 и повторная загрузка после ошибок.
+
+Если браузеры установлены в другом каталоге, укажите `PLAYWRIGHT_BROWSERS_PATH` при установке и запуске тестов. Результаты неудачных сценариев и трассировки сохраняются в `test-results`.
+
+## Структура
+
+- `src/routes` — маршруты, проверка доступа и параметров URL.
+- `src/features` — интерфейс и API отдельных возможностей.
+- `src/features/catalog/model/book.ts` — общие типы книг, подписи и ключи кеша. Изменения книг инвалидируют общий ключ `bookQueryKeys.all`, включая публичный и административный каталоги.
+- `src/components/site-header.tsx`, `page-layout.tsx` — общая навигация, мобильное меню и оформление страниц.
+- `src/components/route-status.tsx` — общие экраны 404 и ошибок маршрутизации.
+- `src/features/auth/model/auth-search.ts` — проверка внутреннего адреса возврата после авторизации. Параметр `redirect` сохраняется при переходе между входом и регистрацией; для OAuth используется существующий `return_url`.
+- `src/features/auth/ui/oauth-buttons.tsx`, `auth-input.tsx` — общие OAuth-кнопки и поля с переключением видимости пароля.
+- `tests` — автоматические проверки с тестовыми ответами API.
+
+Поиск каталога хранится в `q`, номер страницы — в `page` (например, `/catalog?q=Python&page=2`). Новый поиск начинает выдачу с первой страницы. Перезагрузка и кнопки браузера восстанавливают параметры и поле поиска.
+
+`src/routeTree.gen.ts` создаётся плагином TanStack Router автоматически; вручную его редактировать не нужно.
+
+## Сборка
+
+```sh
+bun run build
+bun run preview
+```
+
+Результат находится в `dist`. Dockerfile собирает фронтенд и отдаёт статику через Nginx. На внешнем прокси нужно направлять `/api` на бекенд и остальные запросы — на контейнер фронтенда.

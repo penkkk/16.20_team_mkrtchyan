@@ -3,9 +3,9 @@ import { getCurrentUser } from '@/features/auth/api/auth-api'
 import { ReaderPage } from '@/features/reader/ui/reader-page'
 
 export const Route = createFileRoute('/reader/$bookId')({
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const user = await getCurrentUser()
-    if (!user) throw redirect({ to: '/login' })
+    if (!user) throw redirect({ to: '/login', search: { redirect: location.href } })
     return { readerIsAdmin: user.role === 'admin' }
   },
   component: ReaderRoute,
