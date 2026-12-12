@@ -3,6 +3,7 @@ package tests
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"opd/internal/config"
 )
@@ -19,6 +20,37 @@ func TestJWTConfigurationRequiresAllValues(t *testing.T) {
 	}
 	if err := config.JWTSecretsCheck("secret", "issuer", "audience"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSearchConfiguration(t *testing.T) {
+	t.Setenv("JWT_SECRET", "test-secret")
+	t.Setenv("JWT_ISSUER", "test-issuer")
+	t.Setenv("JWT_AUDIENCE", "test-audience")
+	t.Setenv("EMBEDDING_GRPC_TARGET", " embedder:50051 ")
+	t.Setenv("EMBEDDING_SERVICE_TOKEN", " test-token ")
+	t.Setenv("EMBEDDING_TIMEOUT_SECONDS", "3")
+	t.Setenv("EMBEDDING_TLS_ENABLED", "true")
+	t.Setenv("EMBEDDING_TLS_CA", "/tls/ca.crt")
+	t.Setenv("EMBEDDING_TLS_SERVER_NAME", "ml.example.test")
+	t.Setenv("SEARCH_MODEL_VERSION", " bge-m3@fixture ")
+	loaded, err := config.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Embedding.Target != "embedder:50051" || loaded.Embedding.Token != "test-token" || !loaded.Embedding.TLS || loaded.Embedding.CAFile != "/tls/ca.crt" || loaded.Embedding.ServerName != "ml.example.test" || loaded.Embedding.Timeout != 3*time.Second || loaded.SearchModelVersion != "bge-m3@fixture" {
+		t.Fatal("embedding configuration was not loaded")
+	}
+	for _, value := range []string{"bad", "0", "-1", "30"} {
+		t.Setenv("EMBEDDING_TIMEOUT_SECONDS", value)
+		if _, err := config.Load(); err == nil {
+			t.Fatalf("accepted timeout %q", value)
+		}
+	}
+	t.Setenv("EMBEDDING_TIMEOUT_SECONDS", "3")
+	t.Setenv("EMBEDDING_TLS_ENABLED", "bad")
+	if _, err := config.Load(); err == nil {
+		t.Fatal("accepted invalid TLS flag")
 	}
 }
 

@@ -1,0 +1,10 @@
+# Optional NVIDIA GPU overlay (Linux + NVIDIA Container Toolkit).
+services:
+  embedder:
+    image: itlib-embedder:cuda
+    build:
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu128
+    environment:
+      MODEL_DEVICE: cuda
+    gpus: all

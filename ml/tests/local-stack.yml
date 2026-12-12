@@ -1,0 +1,43 @@
+# Optional isolated smoke test overlay; use after the root Compose file.
+services:
+  traefik:
+    # Do not let an already-running dev Traefik discover this test stack.
+    command:
+      - "--entrypoints.web.address=:80"
+      - "--providers.file.filename=/etc/traefik/smoke.yml"
+      - "--api.insecure=true"
+    volumes:
+      - ./ml/tests/traefik.yml:/etc/traefik/smoke.yml:ro
+    ports: !override
+      - "127.0.0.1::80"
+      - "127.0.0.1::8080"
+  app:
+    labels:
+      traefik.enable: "false"
+  frontend:
+    labels:
+      traefik.enable: "false"
+  garage:
+    labels:
+      traefik.enable: "false"
+    ports: !override
+      - "127.0.0.1::3900"
+  garage-webui:
+    labels:
+      traefik.enable: "false"
+  whoami:
+    labels:
+      traefik.enable: "false"
+  postgres:
+    ports: !override
+      - "127.0.0.1::5432"
+  redis:
+    ports: !override
+      - "127.0.0.1::6379"
+  embedder:
+    ports: !override
+      - "127.0.0.1:${ML_SMOKE_GRPC_PORT:-0}:50051"
+volumes:
+  ml_models:
+    external: true
+    name: itlib-ml-test-models

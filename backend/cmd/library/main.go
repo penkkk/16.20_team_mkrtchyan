@@ -7,15 +7,19 @@ import (
 	"time"
 
 	"opd/internal/config"
+	"opd/internal/embedding"
 	authhandler "opd/internal/handler/auth"
 	bookhandler "opd/internal/handler/book"
 	"opd/internal/handler/integration"
 	"opd/internal/handler/middleware"
+	searchhandler "opd/internal/handler/search"
 	subscriptionhandler "opd/internal/handler/subscription"
 	"opd/internal/repository"
 	integrationrepo "opd/internal/repository/integration"
+	searchrepo "opd/internal/repository/search"
 	"opd/internal/service"
 	authservice "opd/internal/service/auth"
+	searchservice "opd/internal/service/search"
 	token "opd/internal/service/token"
 	"opd/internal/storage"
 
@@ -106,6 +110,16 @@ func main() {
 	})
 	authHandler := authhandler.NewHandler(services.Auth)
 	bookHandler := bookhandler.NewHandler(services.Book)
+	var encoder searchservice.Embedder
+	embeddingClient, err := embedding.New(cfg.Embedding)
+	if err != nil {
+		log.Fatalf("configure embeddings: %v", err)
+	}
+	if embeddingClient != nil {
+		encoder = embeddingClient
+		defer func() { _ = embeddingClient.Close() }()
+	}
+	searchHandler := searchhandler.New(searchservice.New(searchrepo.NewPostgresRepository(db), encoder, cfg.SearchModelVersion))
 
 	router := gin.Default()
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
@@ -118,6 +132,7 @@ func main() {
 		v1 := api.Group("/v1")
 		authHandler.RegisterRoutes(v1, authRequired)
 		bookHandler.RegisterRoutes(v1, authRequired, adminRequired)
+		searchHandler.RegisterRoutes(v1, middleware.OptionalAuth(tokenManager, client))
 		integration.RegisterRoutes(v1, integrationrepo.New(db), cfg.Integration1CToken)
 		subscriptionHandler := subscriptionhandler.NewHandler(services.Subscription)
 		subscriptionHandler.RegisterRoutes(v1, authRequired)

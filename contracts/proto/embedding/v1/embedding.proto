@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package embedding.v1;
+
+option go_package = "opd/internal/gen/embedding/v1;embeddingv1";
+
+service EmbeddingService {
+  // One text for an interactive query, a bounded batch for document indexing.
+  rpc Encode(EncodeRequest) returns (EncodeResponse);
+}
+
+message EncodeRequest {
+  // Nonempty texts, within the service's batch and token limits.
+  repeated string texts = 1;
+}
+
+message Embedding {
+  // A normalized dense vector; BGE-M3 returns 1024 values.
+  repeated float values = 1;
+}
+
+message EncodeResponse {
+  // Immutable model revision, not just a floating model name.
+  string model_version = 1;
+  // Same count and order as EncodeRequest.texts.
+  repeated Embedding embeddings = 2;
+}

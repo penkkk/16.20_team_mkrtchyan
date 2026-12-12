@@ -11,7 +11,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"path/filepath"
 	"testing"
 	"time"
 
@@ -57,22 +56,7 @@ func TestIntegrationAuthLifecycle(t *testing.T) {
 	if err := client.Ping(ctx).Err(); err != nil {
 		t.Fatal(err)
 	}
-	migrations, err := filepath.Glob("../migrations/*.up.sql")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(migrations) == 0 {
-		t.Fatal("no migrations found")
-	}
-	for _, path := range migrations {
-		migration, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if _, err := pool.Exec(ctx, string(migration)); err != nil {
-			t.Fatalf("apply %s: %v", path, err)
-		}
-	}
+	ensureIntegrationSchema(t, ctx, pool)
 
 	manager := token.NewJWTManager("integration-secret", "opd-test", "opd-test", 15*time.Minute)
 	repos := repository.NewRepositoriesWithTxManager(pool)

@@ -67,6 +67,19 @@ type RoleReader interface {
 	GetUserRoleByID(ctx context.Context, input authrepo.GetRoleByUserID) (string, error)
 }
 
+// OptionalAuth grants anonymous access only when no credentials were supplied.
+// Supplied credentials follow the same JWT and Redis revocation checks as reads.
+func OptionalAuth(tokens token.Manager, redisClient *redis.Client) gin.HandlerFunc {
+	required := AuthMiddleware(tokens, redisClient)
+	return func(c *gin.Context) {
+		if c.GetHeader("Authorization") == "" {
+			c.Next()
+			return
+		}
+		required(c)
+	}
+}
+
 // RequireAdmin must run after AuthMiddleware.
 func RequireAdmin(roles RoleReader) gin.HandlerFunc {
 	return func(c *gin.Context) {

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itlib-ml"
+version = "0.1.0"
+description = "ITLib embedding and document indexing service"
+requires-python = ">=3.10"
+dependencies = [
+  "grpcio==1.86.0",
+  "grpcio-health-checking==1.86.0",
+  "protobuf>=7.35.1,<8",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+embedder = ["sentence-transformers==5.1.2", "transformers==4.57.3", "torch==2.9.1"]
+indexer = [
+  "psycopg[binary]>=3.2,<4",
+  "boto3>=1.35,<2",
+  "pypdf>=5,<7",
+  "tokenizers>=0.22,<0.23",
+  "huggingface-hub>=0.34,<1",
+]
+dev = ["grpcio-tools==1.86.0", "pytest>=8,<9"]
+
+[project.scripts]
+itlib-embedder = "library_ml.embedder.server:main"
+itlib-indexer = "library_ml.indexer.worker:main"
+itlib-embed = "library_ml.embedder.client:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

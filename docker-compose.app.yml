@@ -1,0 +1,166 @@
+services:
+  traefik:
+    image: traefik:v3.7
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.constraints=Label(`com.docker.compose.project`, `${COMPOSE_PROJECT_NAME}`)"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  whoami:
+    image: traefik/whoami
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.localhost`)"
+
+  postgres:
+    build:
+      context: ./infra/postgres
+    image: itlib-postgres:18-vector
+    ports:
+      - "${APP_BIND_IP:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-opd}
+      POSTGRES_USER: ${POSTGRES_USER:-opd}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opd}
+    volumes:
+      - postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-opd} -d ${POSTGRES_DB:-opd}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 60 1 --loglevel warning
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  migrate:
+    image: migrate/migrate:latest
+    volumes:
+      - ./backend/migrations:/migrations:ro
+    command:
+      [
+        "-path", "/migrations",
+        "-database", "postgres://${POSTGRES_USER:-opd}:${POSTGRES_PASSWORD:-opd}@postgres:5432/${POSTGRES_DB:-opd}?sslmode=disable",
+        "up"
+      ]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: opd-library:latest
+    volumes:
+      - ${APP_TLS_DIR:-./infra/tls}:/tls:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=PathPrefix(`/api`) || Path(`/ping`) || PathPrefix(`/swagger`)"
+      - "traefik.http.routers.backend.entrypoints=web"
+      - "traefik.http.routers.backend.priority=100"
+      - "traefik.http.services.backend.loadbalancer.server.port=8080"
+    env_file:
+      - ./backend/.env
+      - ./infra/garage/.env
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      DATABASE_URL: postgres://${POSTGRES_USER:-opd}:${POSTGRES_PASSWORD:-opd}@postgres:5432/${POSTGRES_DB:-opd}?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      REDIS_URL: redis://redis:6379/0
+      JWT_ISSUER: ${JWT_ISSUER:-opd-library}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-opd-api}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      garage:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    image: frontend:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.routers.frontend.priority=1"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
+  garage:
+    image: dxflrs/garage:v2.5.0
+    command:
+      - /garage
+      - server
+      - --single-node
+      - --default-bucket
+    env_file:
+      - ./infra/garage/.env
+    ports:
+      - "${APP_BIND_IP:-127.0.0.1}:${S3_PORT:-3900}:3900"
+    volumes:
+      - ./infra/garage/garage.toml:/etc/garage.toml:ro
+      - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.garage.rule=Host(`s3.localhost`)"
+      - "traefik.http.routers.garage.entrypoints=web"
+      - "traefik.http.routers.garage.priority=200"
+      - "traefik.http.routers.garage.service=garage-s3"
+      - "traefik.http.services.garage-s3.loadbalancer.server.port=3900"
+    restart: unless-stopped
+
+  garage-webui:
+    image: khairul169/garage-webui:1.1.0
+    restart: unless-stopped
+
+    depends_on:
+      - garage
+
+    volumes:
+      - ./infra/garage/garage.toml:/etc/garage.toml:ro
+
+    env_file:
+      - ./infra/garage/webui/.env
+
+    environment:
+      API_BASE_URL: "http://garage:3903"
+      S3_ENDPOINT_URL: "http://garage:3900"
+      S3_REGION: "garage"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.garage-webui.rule=Host(`garage.localhost`)"
+      - "traefik.http.routers.garage-webui.entrypoints=web"
+      - "traefik.http.routers.garage-webui.priority=200"
+      - "traefik.http.routers.garage-webui.service=garage-webui"
+      - "traefik.http.services.garage-webui.loadbalancer.server.port=3909"
+
+volumes:
+  postgres18_data:
+  redis_data:
+  garage_data:
+  garage_meta:

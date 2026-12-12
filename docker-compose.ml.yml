@@ -1,0 +1,49 @@
+# Server 2. Set addresses/credentials in ml/.env; no dependency on server 1's Compose.
+services:
+  embedder:
+    build:
+      context: ./ml
+      target: embedder
+    image: itlib-embedder:cpu
+    env_file:
+      - path: ./ml/.env
+        required: false
+    environment:
+      HF_HOME: /models
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - ml_models:/models
+      - ${ML_TLS_DIR:-./ml/tls}:/tls:ro
+    ports:
+      - "${ML_BIND_IP:-127.0.0.1}:${EMBEDDING_GRPC_PORT:-50051}:50051"
+    healthcheck:
+      test: ["CMD", "python", "-m", "library_ml.embedder.healthcheck"]
+      interval: 15s
+      timeout: 10s
+      start_period: 15m
+      retries: 20
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  indexer:
+    build:
+      context: ./ml
+      target: indexer
+    image: itlib-indexer:latest
+    env_file:
+      - path: ./ml/.env
+        required: false
+    environment:
+      HF_HOME: /models
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - ml_models:/models
+      - ${ML_TLS_DIR:-./ml/tls}:/tls:ro
+    depends_on:
+      embedder:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 150s
+
+volumes:
+  ml_models:

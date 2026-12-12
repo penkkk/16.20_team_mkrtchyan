@@ -1,45 +1,25 @@
 basePath: /api/v1
 definitions:
-  apierror.Detail:
-    properties:
-      field:
-        example: username
-        type: string
-      message:
-        example: User with this username already exists.
-        type: string
-    type: object
-  apierror.Error:
-    properties:
-      code:
-        example: invalid_request
-        type: string
-      details:
-        items:
-          $ref: '#/definitions/apierror.Detail'
-        type: array
-      message:
-        example: Request is invalid.
-        type: string
-    type: object
-  apierror.Response:
-    properties:
-      error:
-        $ref: '#/definitions/apierror.Error'
-    type: object
-  auth.AddPasswordRequest:
+  internal_handler_auth.AddPasswordRequest:
     properties:
       password:
         type: string
     required:
     - password
     type: object
-  auth.ExternalLinkResponse:
+  internal_handler_auth.CompleteOAuthRegistrationRequest:
+    properties:
+      username:
+        type: string
+    required:
+    - username
+    type: object
+  internal_handler_auth.ExternalLinkResponse:
     properties:
       redirect_url:
         type: string
     type: object
-  auth.LoginRequest:
+  internal_handler_auth.LoginRequest:
     properties:
       login:
         type: string
@@ -49,7 +29,7 @@ definitions:
     - login
     - password
     type: object
-  auth.LoginResponse:
+  internal_handler_auth.LoginResponse:
     properties:
       accessToken:
         type: string
@@ -60,9 +40,9 @@ definitions:
       tokenType:
         type: string
       user:
-        $ref: '#/definitions/auth.UserResponse'
+        $ref: '#/definitions/internal_handler_auth.UserResponse'
     type: object
-  auth.RefreshResponse:
+  internal_handler_auth.RefreshResponse:
     properties:
       accessToken:
         type: string
@@ -73,7 +53,7 @@ definitions:
       tokenType:
         type: string
     type: object
-  auth.RegisterRequest:
+  internal_handler_auth.RegisterRequest:
     properties:
       email:
         type: string
@@ -94,7 +74,7 @@ definitions:
     - surname
     - username
     type: object
-  auth.UserResponse:
+  internal_handler_auth.UserResponse:
     properties:
       email:
         type: string
@@ -102,12 +82,96 @@ definitions:
         type: string
       name:
         type: string
+      role:
+        type: string
       surname:
         type: string
       tg_username:
         type: string
       username:
         type: string
+    type: object
+  opd_internal_handler_apierror.Detail:
+    properties:
+      field:
+        example: username
+        type: string
+      message:
+        example: User with this username already exists.
+        type: string
+    type: object
+  opd_internal_handler_apierror.Error:
+    properties:
+      code:
+        example: invalid_request
+        type: string
+      details:
+        items:
+          $ref: '#/definitions/opd_internal_handler_apierror.Detail'
+        type: array
+      message:
+        example: Request is invalid.
+        type: string
+    type: object
+  opd_internal_handler_apierror.Response:
+    properties:
+      error:
+        $ref: '#/definitions/opd_internal_handler_apierror.Error'
+    type: object
+  opd_internal_service_search.Hit:
+    properties:
+      access_level:
+        type: string
+      author:
+        type: string
+      book_id:
+        type: string
+      matches:
+        items:
+          $ref: '#/definitions/opd_internal_service_search.Match'
+        type: array
+      score:
+        type: number
+      title:
+        type: string
+      topic:
+        type: string
+    type: object
+  opd_internal_service_search.Match:
+    properties:
+      chunk_index:
+        type: integer
+      file_url:
+        type: string
+      page_number:
+        type: integer
+      reader_url:
+        type: string
+      score:
+        type: number
+      snippet:
+        type: string
+    type: object
+  opd_internal_service_search.Result:
+    properties:
+      degraded:
+        type: boolean
+      fallback_reason:
+        type: string
+      has_more:
+        type: boolean
+      limit:
+        type: integer
+      mode:
+        type: string
+      offset:
+        type: integer
+      query:
+        type: string
+      results:
+        items:
+          $ref: '#/definitions/opd_internal_service_search.Hit'
+        type: array
     type: object
 host: localhost
 info:
@@ -158,19 +222,19 @@ paths:
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "409":
           description: Conflict
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "501":
           description: Not Implemented
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       summary: Complete OAuth
       tags:
       - auth
@@ -197,19 +261,19 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/auth.ExternalLinkResponse'
+            $ref: '#/definitions/internal_handler_auth.ExternalLinkResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       security:
       - BearerAuth: []
       summary: Start OAuth linking
@@ -240,15 +304,15 @@ paths:
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "501":
           description: Not Implemented
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       summary: Start OAuth
       tags:
       - auth
@@ -264,26 +328,26 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/auth.LoginRequest'
+          $ref: '#/definitions/internal_handler_auth.LoginRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/auth.LoginResponse'
+            $ref: '#/definitions/internal_handler_auth.LoginResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       summary: Login
       tags:
       - auth
@@ -305,14 +369,54 @@ paths:
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       security:
       - BearerAuth: []
       summary: Logout
+      tags:
+      - auth
+  /auth/oauth/complete:
+    post:
+      consumes:
+      - application/json
+      description: Creates a user from a pending OAuth registration after the user
+        chooses a username.
+      parameters:
+      - description: Username
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler_auth.CompleteOAuthRegistrationRequest'
+      - description: oauth_pending cookie
+        in: header
+        name: Cookie
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler_auth.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+      summary: Complete OAuth registration
       tags:
       - auth
   /auth/password:
@@ -327,7 +431,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/auth.AddPasswordRequest'
+          $ref: '#/definitions/internal_handler_auth.AddPasswordRequest'
       produces:
       - application/json
       responses:
@@ -336,19 +440,19 @@ paths:
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "409":
           description: Conflict
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       security:
       - BearerAuth: []
       summary: Add password
@@ -369,15 +473,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/auth.RefreshResponse'
+            $ref: '#/definitions/internal_handler_auth.RefreshResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       security:
       - BearerAuth: []
       summary: Refresh tokens
@@ -395,26 +499,26 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/auth.RegisterRequest'
+          $ref: '#/definitions/internal_handler_auth.RegisterRequest'
       produces:
       - application/json
       responses:
         "201":
           description: Created
           schema:
-            $ref: '#/definitions/auth.LoginResponse'
+            $ref: '#/definitions/internal_handler_auth.LoginResponse'
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "409":
           description: Conflict
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       summary: Register
       tags:
       - auth
@@ -427,24 +531,75 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/auth.UserResponse'
+            $ref: '#/definitions/internal_handler_auth.UserResponse'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/apierror.Response'
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
       security:
       - BearerAuth: []
       summary: Current user
       tags:
       - auth
+  /search:
+    get:
+      description: Anonymous requests search free books. A valid Bearer JWT enables
+        subscription/admin access. Invalid JWTs return 401. Model failure falls back
+        to full-text search.
+      parameters:
+      - description: Query (1–512 characters)
+        in: query
+        name: q
+        required: true
+        type: string
+      - description: Restrict to a book UUID
+        in: query
+        name: book_id
+        type: string
+      - description: Exact topic, case-insensitive
+        in: query
+        name: topic
+        type: string
+      - default: 20
+        description: Books per page (1–50)
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Offset in the bounded candidate pool (0–100)
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/opd_internal_service_search.Result'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/opd_internal_handler_apierror.Response'
+      summary: Hybrid full-text and semantic search of book contents
+      tags:
+      - Search
 securityDefinitions:
   BearerAuth:
     in: header
