@@ -1,6 +1,7 @@
 services:
   postgres:
-    image: postgres:18-alpine
+    build:
+      context: ../../infra/postgres
     environment:
       POSTGRES_DB: opd_test
       POSTGRES_USER: opd_test

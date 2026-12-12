@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: itlib-postgres:18-vector
+    environment:
+      POSTGRES_DB: itlib_ml_test
+      POSTGRES_USER: ml_test
+      POSTGRES_PASSWORD: ml_test
+    ports:
+      - "127.0.0.1::5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ml_test -d itlib_ml_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  migrate:
+    image: migrate/migrate:latest
+    volumes:
+      - ../../backend/migrations:/migrations:ro
+    command: ["-path", "/migrations", "-database", "postgres://ml_test:ml_test@postgres/itlib_ml_test?sslmode=disable", "up"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  embedder:
+    image: itlib-embedder:cpu
+    profiles: ["model"]
+    environment:
+      EMBEDDING_SERVICE_TOKEN: integration-test-token
+      MODEL_DEVICE: cpu
+      HF_HOME: /models
+      HF_HUB_DISABLE_XET: "1"
+    ports:
+      - "127.0.0.1::50051"
+    volumes:
+      - models:/models
+    healthcheck:
+      test: ["CMD", "python", "-m", "library_ml.embedder.healthcheck"]
+      interval: 10s
+      timeout: 10s
+      start_period: 15m
+      retries: 20
+volumes:
+  models:
+    external: true
+    name: itlib-ml-test-models

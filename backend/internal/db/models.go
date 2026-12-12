@@ -8,6 +8,7 @@ import (
 	"net/netip"
 
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/pgvector/pgvector-go"
 )
 
 type AuthExternalIdentity struct {
@@ -61,6 +62,34 @@ type Book struct {
 	CoverKey     string
 	CreatedAt    pgtype.Timestamptz
 	BookFilename string
+}
+
+type BookChunk struct {
+	BookID       pgtype.UUID
+	PageNumber   int32
+	ChunkIndex   int32
+	Text         string
+	TextSearch   interface{}
+	Embedding    pgvector.Vector
+	ModelVersion string
+}
+
+type BookPage struct {
+	BookID     pgtype.UUID
+	PageNumber int32
+	Text       string
+}
+
+type IndexJob struct {
+	BookID        pgtype.UUID
+	State         string
+	Attempts      int32
+	LeaseToken    pgtype.UUID
+	LeaseUntil    pgtype.Timestamptz
+	NextAttemptAt pgtype.Timestamptz
+	ModelVersion  pgtype.Text
+	Error         pgtype.Text
+	UpdatedAt     pgtype.Timestamptz
 }
 
 type ReaderOpen struct {

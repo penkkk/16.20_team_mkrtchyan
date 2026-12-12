@@ -3,10 +3,15 @@ package config
 import (
 	"errors"
 	"os"
+	"strconv"
 	"strings"
+	"time"
+
+	"opd/internal/embedding"
 )
 
 type Config struct {
+	SearchModelVersion      string
 	S3AdminEndpoint         string
 	S3AdminToken            string
 	S3Endpoint              string
@@ -27,6 +32,7 @@ type Config struct {
 	YandexOAuthClientID     string
 	YandexOAuthClientSecret string
 	GoogleOAuthClientSecret string
+	Embedding               embedding.Options
 }
 
 func Load() (Config, error) {
@@ -46,8 +52,14 @@ func Load() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
+	embeddingOptions, err := loadEmbedding()
+	if err != nil {
+		return Config{}, err
+	}
 
 	return Config{
+		Embedding:               embeddingOptions,
+		SearchModelVersion:      envDefault("SEARCH_MODEL_VERSION", embedding.DefaultModelVersion),
 		S3AdminEndpoint:         envDefault("S3_ADMIN_ENDPOINT", "http://garage:3903"),
 		S3AdminToken:            os.Getenv("GARAGE_ADMIN_TOKEN"),
 		S3Endpoint:              envDefault("S3_ENDPOINT", "http://garage:3900"),
@@ -68,6 +80,25 @@ func Load() (Config, error) {
 		YandexOAuthClientID:     strings.TrimSpace(os.Getenv("YANDEX_CLIENT_ID")),
 		GoogleOAuthClientSecret: strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_SECRET")),
 		YandexOAuthClientSecret: strings.TrimSpace(os.Getenv("YANDEX_CLIENT_SECRET")),
+	}, nil
+}
+
+func loadEmbedding() (embedding.Options, error) {
+	tlsEnabled, err := strconv.ParseBool(envDefault("EMBEDDING_TLS_ENABLED", "false"))
+	if err != nil {
+		return embedding.Options{}, errors.New("EMBEDDING_TLS_ENABLED must be a boolean")
+	}
+	timeout, err := time.ParseDuration(envDefault("EMBEDDING_TIMEOUT_SECONDS", "3") + "s")
+	if err != nil || timeout <= 0 || timeout > 5*time.Second {
+		return embedding.Options{}, errors.New("EMBEDDING_TIMEOUT_SECONDS must be greater than zero and at most 5")
+	}
+	return embedding.Options{
+		Target:     strings.TrimSpace(os.Getenv("EMBEDDING_GRPC_TARGET")),
+		Token:      strings.TrimSpace(os.Getenv("EMBEDDING_SERVICE_TOKEN")),
+		TLS:        tlsEnabled,
+		CAFile:     strings.TrimSpace(os.Getenv("EMBEDDING_TLS_CA")),
+		ServerName: strings.TrimSpace(os.Getenv("EMBEDDING_TLS_SERVER_NAME")),
+		Timeout:    timeout,
 	}, nil
 }
 

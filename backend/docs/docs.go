@@ -35,7 +35,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/auth.LoginRequest"
+                            "$ref": "#/definitions/internal_handler_auth.LoginRequest"
                         }
                     }
                 ],
@@ -43,25 +43,25 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/auth.LoginResponse"
+                            "$ref": "#/definitions/internal_handler_auth.LoginResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -98,13 +98,72 @@ const docTemplate = `{
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/oauth/complete": {
+            "post": {
+                "description": "Creates a user from a pending OAuth registration after the user chooses a username.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Complete OAuth registration",
+                "parameters": [
+                    {
+                        "description": "Username",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/internal_handler_auth.CompleteOAuthRegistrationRequest"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "oauth_pending cookie",
+                        "name": "Cookie",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/internal_handler_auth.LoginResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -135,7 +194,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/auth.AddPasswordRequest"
+                            "$ref": "#/definitions/internal_handler_auth.AddPasswordRequest"
                         }
                     }
                 ],
@@ -146,25 +205,25 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -198,19 +257,19 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/auth.RefreshResponse"
+                            "$ref": "#/definitions/internal_handler_auth.RefreshResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -236,7 +295,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/auth.RegisterRequest"
+                            "$ref": "#/definitions/internal_handler_auth.RegisterRequest"
                         }
                     }
                 ],
@@ -244,25 +303,25 @@ const docTemplate = `{
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/auth.LoginResponse"
+                            "$ref": "#/definitions/internal_handler_auth.LoginResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -329,25 +388,25 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "501": {
                         "description": "Not Implemented",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -391,25 +450,25 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/auth.ExternalLinkResponse"
+                            "$ref": "#/definitions/internal_handler_auth.ExternalLinkResponse"
                         }
                     },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -451,19 +510,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "501": {
                         "description": "Not Implemented",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -488,25 +547,98 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/auth.UserResponse"
+                            "$ref": "#/definitions/internal_handler_auth.UserResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/apierror.Response"
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/search": {
+            "get": {
+                "description": "Anonymous requests search free books. A valid Bearer JWT enables subscription/admin access. Invalid JWTs return 401. Model failure falls back to full-text search.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Hybrid full-text and semantic search of book contents",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Query (1–512 characters)",
+                        "name": "q",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Restrict to a book UUID",
+                        "name": "book_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Exact topic, case-insensitive",
+                        "name": "topic",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "default": 20,
+                        "description": "Books per page (1–50)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "default": 0,
+                        "description": "Offset in the bounded candidate pool (0–100)",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_service_search.Result"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
+                        }
+                    },
+                    "503": {
+                        "description": "Service Unavailable",
+                        "schema": {
+                            "$ref": "#/definitions/opd_internal_handler_apierror.Response"
                         }
                     }
                 }
@@ -514,47 +646,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "apierror.Detail": {
-            "type": "object",
-            "properties": {
-                "field": {
-                    "type": "string",
-                    "example": "username"
-                },
-                "message": {
-                    "type": "string",
-                    "example": "User with this username already exists."
-                }
-            }
-        },
-        "apierror.Error": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "string",
-                    "example": "invalid_request"
-                },
-                "details": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/apierror.Detail"
-                    }
-                },
-                "message": {
-                    "type": "string",
-                    "example": "Request is invalid."
-                }
-            }
-        },
-        "apierror.Response": {
-            "type": "object",
-            "properties": {
-                "error": {
-                    "$ref": "#/definitions/apierror.Error"
-                }
-            }
-        },
-        "auth.AddPasswordRequest": {
+        "internal_handler_auth.AddPasswordRequest": {
             "type": "object",
             "required": [
                 "password"
@@ -565,7 +657,18 @@ const docTemplate = `{
                 }
             }
         },
-        "auth.ExternalLinkResponse": {
+        "internal_handler_auth.CompleteOAuthRegistrationRequest": {
+            "type": "object",
+            "required": [
+                "username"
+            ],
+            "properties": {
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_handler_auth.ExternalLinkResponse": {
             "type": "object",
             "properties": {
                 "redirect_url": {
@@ -573,7 +676,7 @@ const docTemplate = `{
                 }
             }
         },
-        "auth.LoginRequest": {
+        "internal_handler_auth.LoginRequest": {
             "type": "object",
             "required": [
                 "login",
@@ -588,7 +691,7 @@ const docTemplate = `{
                 }
             }
         },
-        "auth.LoginResponse": {
+        "internal_handler_auth.LoginResponse": {
             "type": "object",
             "properties": {
                 "accessToken": {
@@ -604,11 +707,11 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user": {
-                    "$ref": "#/definitions/auth.UserResponse"
+                    "$ref": "#/definitions/internal_handler_auth.UserResponse"
                 }
             }
         },
-        "auth.RefreshResponse": {
+        "internal_handler_auth.RefreshResponse": {
             "type": "object",
             "properties": {
                 "accessToken": {
@@ -625,7 +728,7 @@ const docTemplate = `{
                 }
             }
         },
-        "auth.RegisterRequest": {
+        "internal_handler_auth.RegisterRequest": {
             "type": "object",
             "required": [
                 "email",
@@ -655,7 +758,7 @@ const docTemplate = `{
                 }
             }
         },
-        "auth.UserResponse": {
+        "internal_handler_auth.UserResponse": {
             "type": "object",
             "properties": {
                 "email": {
@@ -667,6 +770,9 @@ const docTemplate = `{
                 "name": {
                     "type": "string"
                 },
+                "role": {
+                    "type": "string"
+                },
                 "surname": {
                     "type": "string"
                 },
@@ -675,6 +781,130 @@ const docTemplate = `{
                 },
                 "username": {
                     "type": "string"
+                }
+            }
+        },
+        "opd_internal_handler_apierror.Detail": {
+            "type": "object",
+            "properties": {
+                "field": {
+                    "type": "string",
+                    "example": "username"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "User with this username already exists."
+                }
+            }
+        },
+        "opd_internal_handler_apierror.Error": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "invalid_request"
+                },
+                "details": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/opd_internal_handler_apierror.Detail"
+                    }
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Request is invalid."
+                }
+            }
+        },
+        "opd_internal_handler_apierror.Response": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "$ref": "#/definitions/opd_internal_handler_apierror.Error"
+                }
+            }
+        },
+        "opd_internal_service_search.Hit": {
+            "type": "object",
+            "properties": {
+                "access_level": {
+                    "type": "string"
+                },
+                "author": {
+                    "type": "string"
+                },
+                "book_id": {
+                    "type": "string"
+                },
+                "matches": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/opd_internal_service_search.Match"
+                    }
+                },
+                "score": {
+                    "type": "number"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "topic": {
+                    "type": "string"
+                }
+            }
+        },
+        "opd_internal_service_search.Match": {
+            "type": "object",
+            "properties": {
+                "chunk_index": {
+                    "type": "integer"
+                },
+                "file_url": {
+                    "type": "string"
+                },
+                "page_number": {
+                    "type": "integer"
+                },
+                "reader_url": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": "number"
+                },
+                "snippet": {
+                    "type": "string"
+                }
+            }
+        },
+        "opd_internal_service_search.Result": {
+            "type": "object",
+            "properties": {
+                "degraded": {
+                    "type": "boolean"
+                },
+                "fallback_reason": {
+                    "type": "string"
+                },
+                "has_more": {
+                    "type": "boolean"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "query": {
+                    "type": "string"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/opd_internal_service_search.Hit"
+                    }
                 }
             }
         }
