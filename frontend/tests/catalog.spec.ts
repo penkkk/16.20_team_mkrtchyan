@@ -4,7 +4,7 @@ import { installApi } from './api-fixture'
 test('invalid URL parameters fall back to an unfiltered first page', async ({ page }) => {
   const api = await installApi(page)
   await page.goto('/catalog?q=%7B%22invalid%22%3Atrue%7D&page=-5')
-  await expect(page.getByRole('textbox', { name: 'Поиск по названию, автору или теме' })).toHaveValue('')
+  await expect(page.getByRole('textbox', { name: 'Поиск по содержимому книг' })).toHaveValue('')
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
   expect(new URLSearchParams(api.catalogRequests[0]).get('offset')).toBe('0')
 })
@@ -12,7 +12,7 @@ test('invalid URL parameters fall back to an unfiltered first page', async ({ pa
 test('catalog restores query and page after reload and browser navigation', async ({ page }) => {
   await installApi(page)
   await page.goto('/catalog?q=Python&page=2')
-  const search = page.getByRole('textbox', { name: 'Поиск по названию, автору или теме' })
+  const search = page.getByRole('textbox', { name: 'Поиск по содержимому книг' })
   await expect(search).toHaveValue('Python')
   await expect(page.getByRole('heading', { name: 'Python 21', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Назад', exact: true }).click()

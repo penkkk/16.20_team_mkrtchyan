@@ -77,12 +77,20 @@ async function refreshAccessToken(): Promise<string | null> {
 }
 
 export async function authenticatedFetch(path: string, init: RequestInit = {}): Promise<Response> {
-  let token = accessToken ?? await refreshAccessToken()
-  if (!token) throw new Error('Войдите в аккаунт.')
+  return sessionFetch(path, init, false)
+}
 
-  const request = (currentToken: string) => {
+export async function optionalAuthenticatedFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  return sessionFetch(path, init, true)
+}
+
+async function sessionFetch(path: string, init: RequestInit, optional: boolean): Promise<Response> {
+  let token = accessToken ?? await refreshAccessToken()
+  if (!token && !optional) throw new Error('Войдите в аккаунт.')
+
+  const request = (currentToken: string | null) => {
     const headers = new Headers(init.headers)
-    headers.set('Authorization', `Bearer ${currentToken}`)
+    if (currentToken) headers.set('Authorization', `Bearer ${currentToken}`)
     return fetch(`${API_BASE_URL}${path}`, { ...init, headers, credentials: 'include' })
   }
 
@@ -90,7 +98,7 @@ export async function authenticatedFetch(path: string, init: RequestInit = {}): 
   if (response.status === 401) {
     if (accessToken === token) accessToken = null
     token = accessToken ?? await refreshAccessToken()
-    if (!token) throw new Error('Сессия истекла. Войдите в аккаунт.')
+    if (!token && !optional) throw new Error('Сессия истекла. Войдите в аккаунт.')
     response = await request(token)
   }
   if (response.status === 401) {

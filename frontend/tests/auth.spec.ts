@@ -57,7 +57,7 @@ test('logout updates shared navigation and protects the profile', async ({ page 
   await page.goto('/profile')
   await expect(page.getByRole('link', { name: 'Админка', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Выйти из аккаунта', exact: true }).click()
-  await expect(page).toHaveURL(/\/login$/)
+  await expect(page).toHaveURL((url) => url.pathname === '/login')
   await expect(page.getByRole('link', { name: 'Админка', exact: true })).toHaveCount(0)
   await page.goto('/profile')
   await expect(page.getByRole('heading', { name: 'Вход в аккаунт', exact: true })).toBeVisible()

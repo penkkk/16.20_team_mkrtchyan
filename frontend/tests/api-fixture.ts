@@ -8,8 +8,12 @@ export async function installApi(page: Page, options: { authenticated?: boolean;
     authenticated: options.authenticated ?? false,
     userError: options.userError ?? false,
     catalogError: false,
+    searchError: false,
+    searchDegraded: false,
+    searchHasMore: false,
     books: Array.from({ length: 25 }, (_, index): CatalogBook => ({ id: `book-${index + 1}`, title: `Python ${String(index + 1).padStart(2, '0')}`, author: 'Автор', description: 'Описание книги', topic: 'Python', access_level: 'free', level: 'beginner' })),
     catalogRequests: [] as string[],
+    searchRequests: [] as { params: string; authorization?: string }[],
     uploads: [] as string[],
     authRequests: 0,
   }
@@ -33,6 +37,16 @@ export async function installApi(page: Page, options: { authenticated?: boolean;
       await route.fulfill({ json: {} })
     } else if (path === '/subscription') {
       await route.fulfill({ json: { active: false, starts_at: null, expires_at: null } })
+    } else if (path === '/search') {
+      state.searchRequests.push({ params: url.search, authorization: request.headers().authorization })
+      const query = url.searchParams.get('q') ?? ''
+      const offset = Number(url.searchParams.get('offset')) || 0
+      const books = state.books.filter((book) => `${book.title} ${book.author} ${book.topic} ${book.description}`.toLowerCase().includes(query.toLowerCase()))
+      const results = books.slice(offset, offset + 20).map((book) => ({
+        book_id: book.id, title: book.title, author: book.author, topic: book.topic, access_level: book.access_level, score: 0.1,
+        matches: [{ snippet: `Фрагмент содержимого: ${book.description}`, page_number: 7, chunk_index: 0, score: 0.1, reader_url: `/reader/${book.id}?page=7`, file_url: `/api/v1/books/${book.id}/read#page=7` }],
+      }))
+      await route.fulfill({ status: state.searchError ? 503 : 200, json: { query, mode: state.searchDegraded ? 'fulltext' : 'hybrid', degraded: state.searchDegraded, results, offset, limit: 20, has_more: state.searchHasMore || books.length > offset + 20 } })
     } else if (['/books', '/admin/books'].includes(path)) {
       if (path === '/books') state.catalogRequests.push(url.search)
       const search = (url.searchParams.get('search') ?? '').toLowerCase()
