@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, BookOpenText, Download, Maximize, RefreshCw } from 'lucide-react'
-import { SiteHeader } from '@/components/site-header'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { loadBookFile } from '../api/reader-api'
 
@@ -41,7 +40,6 @@ export function ReaderPage({ bookId, isAdmin }: { bookId: string; isAdmin: boole
 
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
-      <SiteHeader />
       <main className="flex flex-1 flex-col">
       <header className="border-b-2 border-border bg-card px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">

@@ -47,8 +47,9 @@ export async function installApi(page: Page, options: { authenticated?: boolean;
     } else if (/^\/admin\/books\/[^/]+$/.test(path) && method === 'DELETE') {
       state.books = state.books.filter((book) => book.id !== path.split('/').pop())
       await route.fulfill({ json: {} })
-    } else if (/^\/books\/[^/]+\/file$/.test(path) || /^\/admin\/books\/[^/]+\/download$/.test(path)) {
-      await route.fulfill({ contentType: 'application/pdf', headers: { 'Content-Disposition': 'inline; filename="Python.pdf"' }, body: '%PDF-1.4\n%%EOF' })
+    } else if (/^\/books\/[^/]+\/read$/.test(path) || /^\/admin\/books\/[^/]+\/download$/.test(path)) {
+      const disposition = path.startsWith('/admin/') ? 'attachment; filename="Python.pdf"' : 'inline'
+      await route.fulfill({ contentType: 'application/pdf', headers: { 'Content-Disposition': disposition }, body: '%PDF-1.4\n%%EOF' })
     } else if (/^\/auth\/(google|yandex)\/start$/.test(path)) {
       await route.fulfill({ contentType: 'text/plain', body: 'OAuth test destination' })
     } else {

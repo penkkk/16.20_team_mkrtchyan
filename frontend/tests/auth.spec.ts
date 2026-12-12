@@ -17,7 +17,7 @@ test('login keeps the selected book and password toggle does not submit', async 
   expect(api.authRequests).toBe(0)
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
   await expect(page).toHaveURL(/\/reader\/book-1$/)
-  await expect(page.getByRole('heading', { name: 'Python', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Книга', exact: true })).toBeVisible()
 })
 
 test('registration preserves return path across switching auth forms', async ({ page }) => {

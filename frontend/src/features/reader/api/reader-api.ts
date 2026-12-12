@@ -3,7 +3,7 @@ import { authenticatedFetch } from '@/features/auth/api/auth-api'
 export async function loadBookFile(id: string, signal: AbortSignal, isAdmin: boolean): Promise<{ blob: Blob; title: string }> {
   let response: Response
   try {
-    const path = isAdmin ? `/admin/books/${encodeURIComponent(id)}/download` : `/books/${encodeURIComponent(id)}/file`
+    const path = isAdmin ? `/admin/books/${encodeURIComponent(id)}/download` : `/books/${encodeURIComponent(id)}/read`
     response = await authenticatedFetch(path, { signal })
   } catch (error) {
     if (error instanceof TypeError) throw new Error('Не удалось связаться с сервером. Проверьте соединение.', { cause: error })
