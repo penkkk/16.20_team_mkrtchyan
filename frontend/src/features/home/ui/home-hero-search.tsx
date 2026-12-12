@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { FormEvent } from 'react'
+import { maxSearchLength } from '@/features/catalog/model/content-search'
 import {
   InputGroup,
   InputGroupAddon,
@@ -23,7 +24,7 @@ export function HeroSearch() {
       onSubmit={submit}
     >  
     <InputGroup className="h-12 pixel-frame outline-0" >
-      <InputGroupInput aria-label="Поиск книг" placeholder="Искать книгу..." name='q' className='ml-1'/>
+      <InputGroupInput aria-label="Поиск книг" placeholder="Поиск по содержимому книг..." maxLength={maxSearchLength} name='q' className='ml-1'/>
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>

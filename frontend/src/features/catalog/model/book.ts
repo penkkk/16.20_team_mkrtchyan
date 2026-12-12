@@ -29,5 +29,6 @@ export const bookAccessLabels: Record<CatalogBook['access_level'], string> = {
 export const bookQueryKeys = {
   all: ['books'] as const,
   catalog: (offset: number, search: string) => ['books', 'catalog', offset, search] as const,
+  search: (offset: number, query: string, userId: string | undefined) => ['books', 'search', userId, offset, query] as const,
   admin: (offset: number, search: string, topic: string) => ['books', 'admin', offset, search, topic] as const,
 }

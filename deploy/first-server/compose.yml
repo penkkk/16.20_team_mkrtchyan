@@ -1,0 +1,164 @@
+name: itlib
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  traefik:
+    image: traefik:v3.7
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.constraints=Label(`com.docker.compose.project`, `${COMPOSE_PROJECT_NAME:-itlib}`)"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.le.acme.email=${ACME_EMAIL:?Set ACME_EMAIL in .env}"
+      - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
+      - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
+      - "--accesslog=true"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    restart: unless-stopped
+    logging: *logging
+
+  postgres:
+    image: ghcr.io/${GHCR_REPOSITORY:?Missing release.env}/postgres:${IMAGE_TAG:?Missing image tag}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-opd}
+      POSTGRES_USER: ${POSTGRES_USER:-opd}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run init.sh first}
+    volumes:
+      - postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *logging
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --save 60 1 --loglevel warning
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *logging
+
+  garage:
+    image: dxflrs/garage:v2.5.0
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?Run init.sh first}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?Run init.sh first}
+      GARAGE_METRICS_TOKEN: ${GARAGE_METRICS_TOKEN:?Run init.sh first}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?Run init.sh first}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?Run init.sh first}
+      GARAGE_DEFAULT_BUCKET: books
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *logging
+
+  migrate:
+    image: ghcr.io/${GHCR_REPOSITORY:?Missing release.env}/migrations:${IMAGE_TAG:?Missing image tag}
+    command:
+      - "-database"
+      - "postgres://${POSTGRES_USER:-opd}:${POSTGRES_PASSWORD:?Run init.sh first}@postgres:5432/${POSTGRES_DB:-opd}?sslmode=disable"
+      - up
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    logging: *logging
+
+  app:
+    image: ghcr.io/${GHCR_REPOSITORY:?Missing release.env}/backend:${IMAGE_TAG:?Missing image tag}
+    environment:
+      APP_PORT: "8080"
+      APP_PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in .env}
+      DATABASE_URL: postgres://${POSTGRES_USER:-opd}:${POSTGRES_PASSWORD:?Run init.sh first}@postgres:5432/${POSTGRES_DB:-opd}?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:?Run init.sh first}
+      JWT_ISSUER: opd-library
+      JWT_AUDIENCE: opd-api
+      INTEGRATION_1C_TOKEN: ${INTEGRATION_1C_TOKEN:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      YANDEX_CLIENT_ID: ${YANDEX_CLIENT_ID:-}
+      YANDEX_CLIENT_SECRET: ${YANDEX_CLIENT_SECRET:-}
+      S3_ENDPOINT: http://garage:3900
+      S3_ADMIN_ENDPOINT: http://garage:3903
+      S3_REGION: garage
+      S3_BOOKS_BUCKET: books
+      S3_COVERS_BUCKET: covers
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?Run init.sh first}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?Run init.sh first}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?Run init.sh first}
+      EMBEDDING_GRPC_TARGET: ""
+      EMBEDDING_SERVICE_TOKEN: ""
+      EMBEDDING_TLS_ENABLED: "false"
+      SEARCH_MODEL_VERSION: bge-m3@5617a9f61b028005a4858fdac845db406aefb181
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.backend.rule: "Host(`${DOMAIN}`) && (PathPrefix(`/api/`) || Path(`/ping`))"
+      traefik.http.routers.backend.entrypoints: websecure
+      traefik.http.routers.backend.tls.certresolver: le
+      traefik.http.routers.backend.priority: "100"
+      traefik.http.services.backend.loadbalancer.server.port: "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      garage:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    logging: *logging
+
+  frontend:
+    image: ghcr.io/${GHCR_REPOSITORY:?Missing release.env}/frontend:${IMAGE_TAG:?Missing image tag}
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.frontend.rule: "Host(`${DOMAIN}`)"
+      traefik.http.routers.frontend.entrypoints: websecure
+      traefik.http.routers.frontend.tls.certresolver: le
+      traefik.http.routers.frontend.priority: "1"
+      traefik.http.services.frontend.loadbalancer.server.port: "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  postgres18_data:
+  redis_data:
+  garage_meta:
+  garage_data:
+  letsencrypt:

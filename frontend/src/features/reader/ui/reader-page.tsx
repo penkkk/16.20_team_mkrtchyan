@@ -6,7 +6,7 @@ import { loadBookFile } from '../api/reader-api'
 
 type LoadedBook = { url: string; title: string }
 
-export function ReaderPage({ bookId, isAdmin }: { bookId: string; isAdmin: boolean }) {
+export function ReaderPage({ bookId, isAdmin, page }: { bookId: string; isAdmin: boolean; page?: number }) {
   const [book, setBook] = useState<LoadedBook | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -55,7 +55,7 @@ export function ReaderPage({ bookId, isAdmin }: { bookId: string; isAdmin: boole
           </div>
         </div>
       </header>
-      {loading ? <div className="flex flex-1 items-center justify-center px-6 text-center" role="status">Загружаем PDF...</div> : error ? <div className="mx-auto my-auto max-w-md px-6 py-12 text-center" role="alert"><BookOpenText aria-hidden="true" className="mx-auto size-10 text-muted-foreground" /><h2 className="mt-4 text-xl font-semibold">Не удалось открыть книгу</h2><p className="mt-3 text-muted-foreground">{error}</p><div className="mt-6 flex justify-center gap-3"><Button onClick={retry}><RefreshCw aria-hidden="true" className="size-4" /> Повторить</Button><Link className={buttonVariants({ variant: 'outline' })} to="/catalog">В каталог</Link></div></div> : book ? <iframe aria-label={`PDF: ${book.title}`} className="min-h-[70svh] w-full flex-1 border-0 bg-white" id="pdf-viewer" src={`${book.url}#toolbar=1&navpanes=0`} title={book.title} /> : null}
+      {loading ? <div className="flex flex-1 items-center justify-center px-6 text-center" role="status">Загружаем PDF...</div> : error ? <div className="mx-auto my-auto max-w-md px-6 py-12 text-center" role="alert"><BookOpenText aria-hidden="true" className="mx-auto size-10 text-muted-foreground" /><h2 className="mt-4 text-xl font-semibold">Не удалось открыть книгу</h2><p className="mt-3 text-muted-foreground">{error}</p><div className="mt-6 flex justify-center gap-3"><Button onClick={retry}><RefreshCw aria-hidden="true" className="size-4" /> Повторить</Button><Link className={buttonVariants({ variant: 'outline' })} to="/catalog">В каталог</Link></div></div> : book ? <iframe aria-label={`PDF: ${book.title}`} className="min-h-[70svh] w-full flex-1 border-0 bg-white" id="pdf-viewer" src={`${book.url}#${page ? `page=${page}&` : ''}toolbar=1&navpanes=0`} title={book.title} /> : null}
       </main>
     </div>
   )
