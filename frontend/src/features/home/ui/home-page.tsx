@@ -1,5 +1,5 @@
 import { HomeBackground } from './home-background'
-import { HomeHeader } from './home-header'
+import { SiteHeader } from '@/components/site-header'
 import { HomeHero } from './home-hero'
 import { HomeAccess } from './home-access'
 import { Featured } from './home-featured'
@@ -10,7 +10,7 @@ export function HomePage() {
     <>
       <main className="isolate relative min-h-svh overflow-hidden bg-background text-foreground">
         <HomeBackground />
-        <HomeHeader />
+        <SiteHeader floating />
         <HomeHero />
         <Featured />
         <HomeAccess />

@@ -23,7 +23,7 @@ export function HeroSearch() {
       onSubmit={submit}
     >  
     <InputGroup className="h-12 pixel-frame outline-0" >
-      <InputGroupInput placeholder="Искать книгу..." name='q' className='ml-1'/>
+      <InputGroupInput aria-label="Поиск книг" placeholder="Искать книгу..." name='q' className='ml-1'/>
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>

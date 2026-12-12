@@ -3,7 +3,7 @@ import { ArrowRight, BookOpenText, KeyRound, Search } from 'lucide-react'
 import HalftoneWordmarkFooter from '@/components/ui/halftone-wordmark-footer'
 import { buttonVariants } from '@/components/ui/button'
 import { HomeBackground } from '@/features/home/ui/home-background'
-import { HomeHeader } from '@/features/home/ui/home-header'
+import { SiteHeader } from '@/components/site-header'
 
 const steps = [
   {
@@ -31,7 +31,7 @@ export function AboutPage() {
     <>
       <main className="relative isolate overflow-hidden bg-background text-foreground">
         <HomeBackground />
-        <HomeHeader />
+        <SiteHeader floating />
 
         <section className="relative z-10 mx-auto grid w-full max-w-6xl gap-12 px-6 pb-20 pt-36 sm:px-10 sm:pt-40 lg:min-h-[42rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-center lg:gap-16">
           <div>

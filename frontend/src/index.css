@@ -63,8 +63,7 @@
   box-shadow: 4px 4px 0 var(--itlib-shadow-color);
 }
 
-.home-background,
-.auth-background {
+.home-background {
   background-color: var(--itlib-page-background);
   background-image:
     linear-gradient(var(--itlib-grid-color) 1px, transparent 1px),
@@ -72,8 +71,7 @@
   background-size: 32px 32px;
 }
 
-.home-background::after,
-.auth-background::after {
+.home-background::after {
   content: '';
   position: absolute;
   inset: 0;

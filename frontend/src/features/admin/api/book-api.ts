@@ -1,36 +1,16 @@
 import { authenticatedFetch } from '@/features/auth/api/auth-api'
-import type { BookAccess, BookLevel } from '../model/book-store'
+import { bookPageSize, type CatalogBook, type CatalogPage } from '@/features/catalog/model/book'
 
-export type BookUpload = {
-  title: string
-  author: string
-  description: string
-  technology: string
-  level: BookLevel
-  access: BookAccess
-  file: File
-  cover: File
-}
-
-const levels: Record<BookLevel, string> = {
-  'Начальный': 'beginner',
-  'Средний': 'intermediate',
-  'Продвинутый': 'advanced',
-}
-
-const accessLevels: Record<BookAccess, string> = {
-  'Бесплатно': 'free',
-  'По подписке': 'subscription',
-}
+export type BookUpload = Omit<CatalogBook, 'id'> & { file: File; cover: File }
 
 export async function uploadBook(book: BookUpload): Promise<void> {
   const form = new FormData()
   form.append('title', book.title)
   form.append('author', book.author)
   form.append('description', book.description)
-  form.append('topic', book.technology)
-  form.append('level', levels[book.level])
-  form.append('access_level', accessLevels[book.access])
+  form.append('topic', book.topic)
+  form.append('level', book.level)
+  form.append('access_level', book.access_level)
   form.append('book', book.file)
   form.append('cover', book.cover)
 
@@ -47,28 +27,11 @@ export async function uploadBook(book: BookUpload): Promise<void> {
   throw new Error('Не удалось загрузить книгу на сервер. Попробуйте ещё раз.')
 }
 
-export type CatalogBook = {
-  id: string
-  title: string
-  author: string
-  description: string
-  topic: string
-  access_level: 'free' | 'subscription'
-  level: 'beginner' | 'intermediate' | 'advanced'
-}
-
-export type CatalogPage = {
-  books: CatalogBook[]
-  limit: number
-  offset: number
-  has_more: boolean
-}
-
-export async function listBooks(offset: number, search: string, topic: string): Promise<CatalogPage> {
-  const params = new URLSearchParams({ limit: '20', offset: String(offset), search, topic })
+export async function listBooks(offset: number, search: string, topic: string, signal?: AbortSignal): Promise<CatalogPage> {
+  const params = new URLSearchParams({ limit: String(bookPageSize), offset: String(offset), search, topic })
   let response: Response
   try {
-    response = await authenticatedFetch(`/admin/books?${params}`)
+    response = await authenticatedFetch(`/admin/books?${params}`, { signal })
   } catch (error) {
     if (error instanceof TypeError) throw new Error('Не удалось связаться с сервером. Проверьте соединение.', { cause: error })
     throw error

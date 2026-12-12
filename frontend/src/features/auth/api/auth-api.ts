@@ -1,3 +1,5 @@
+import { getSafeRedirect } from '../model/auth-search'
+
 type LoginPayload = {
   login: string
   password: string
@@ -179,10 +181,10 @@ export async function registerUser(payload: RegisterPayload): Promise<LoginRespo
   return result
 }
 
-export function getOAuthStartUrl(provider: 'google' | 'yandex') {
+export function getOAuthStartUrl(provider: 'google' | 'yandex', redirectTo?: string) {
   const url = new URL(`${API_BASE_URL}/auth/${provider}/start`, window.location.origin)
 
-  url.searchParams.set('return_url', '/profile')
+  url.searchParams.set('return_url', getSafeRedirect(redirectTo) ?? '/profile')
 
   return url.toString()
 }
