@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.21">
 	<ConfigVersions>
-		<Metadata name="Catalog.Книги" id="660b9867-17e4-4ec6-b73f-103ad8d123f1" configVersion="978f4347749b534fb7bc7f6a6047763400000000">
+		<Metadata name="Catalog.Книги" id="660b9867-17e4-4ec6-b73f-103ad8d123f1" configVersion="b55172a8ea98fb4889cc1fffd506f26900000000">
 			<Metadata name="Catalog.Книги.Attribute.Автор" id="82e293b1-d0e8-4e80-a455-c1a204b77040"/>
 			<Metadata name="Catalog.Книги.Attribute.Технология" id="ac24699d-fedd-403c-9a93-5ad8ac9889bb"/>
 		</Metadata>
-		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="686fda4435a9a943aa302c965704cfe900000000">
+		<Metadata name="Catalog.Платежи" id="28956dfd-30bc-4e2a-9e2e-84580ded376f" configVersion="ed15d2ffa8173e4c942e5592306ee2d700000000">
 			<Metadata name="Catalog.Платежи.Attribute.Сумма" id="2d4b551b-aa9f-40e6-9725-d5d2071ff55b"/>
 			<Metadata name="Catalog.Платежи.Attribute.Пользователь" id="37a9f388-954a-4b4f-bdb9-a1755c8ea2a3"/>
 			<Metadata name="Catalog.Платежи.Attribute.ВидПлатежа" id="38ab2177-b99d-4f62-994e-37d374f14ff2"/>
@@ -13,40 +13,40 @@
 			<Metadata name="Catalog.Платежи.Attribute.ДатаИзменения" id="5a918020-26ca-48ee-8444-b635eb086821"/>
 			<Metadata name="Catalog.Платежи.Attribute.Статус" id="672c524b-8f8f-4109-98e8-74e392c7abf2"/>
 		</Metadata>
-		<Metadata name="Catalog.ПользователиБиблиотеки" id="bf0500b0-e9f1-4b8f-a0c9-04ff4268c08f" configVersion="2e03c9258273ab44832ddf54a20716bc00000000">
+		<Metadata name="Catalog.ПользователиБиблиотеки" id="bf0500b0-e9f1-4b8f-a0c9-04ff4268c08f" configVersion="46cb2448396d2e40ad19d2a453311cf800000000">
 			<Metadata name="Catalog.ПользователиБиблиотеки.Attribute.СтатусПодписки" id="43b1dff4-2318-4763-bdbf-e45f665bf117"/>
 			<Metadata name="Catalog.ПользователиБиблиотеки.Attribute.ДатаОкончанияПодписки" id="bc5960d1-78c3-4c6d-81d7-d9fb35bf17b6"/>
 			<Metadata name="Catalog.ПользователиБиблиотеки.Attribute.ДатаРегистрации" id="d45e0d9a-fbed-46f6-96ec-da68ddfd798e"/>
 		</Metadata>
-		<Metadata name="Catalog.Технологии" id="1defab1c-febd-4cc6-91f1-01cd66d71a12" configVersion="f9fb89458d9a614fb2bca366464a85ba00000000"/>
-		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="03f369c4f330934d999027fa6556105700000000"/>
-		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки.Module" id="4de9d43a-5ead-4498-a030-088c0e5a702a.0" configVersion="c55f385ac893a042a89ef74fb412ef6000000000"/>
-		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="f195f5646c7e594bb6ea28642776a3dc00000000"/>
-		<Metadata name="Constant.АдресAPIБиблиотеки" id="c242bfea-3fb8-4144-b7a3-a8e0136f0821" configVersion="957cd5aa08ed1c46940d9e32a66b4ef000000000"/>
-		<Metadata name="Constant.ДатаИзмененияПлатежей" id="6a866815-9196-4ee4-a544-051569a5c328" configVersion="bb366fc3232fe34da9fb4b18bde56ac200000000"/>
-		<Metadata name="Constant.ПоследнийИДСобытия" id="f7471756-db91-448b-8312-d83889f512a5" configVersion="a15231b0c9eede4094b8a3d470768a8200000000"/>
-		<Metadata name="Constant.ТокенAPIБиблиотеки" id="756fa660-4051-47b5-ba12-cab7d470a9a3" configVersion="492fcd4093b6724482825b9e150b01b600000000"/>
-		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки" id="56bc04c9-0300-4c5d-bf5c-039cbc5dc1cd" configVersion="e7ddf910b2aa0b4f85a1add92b4c91f100000000"/>
-		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма" id="2810483d-e6da-4217-b9b4-f404cc054cc7" configVersion="1a9701de988d164f80c1ed5910b2548f00000000"/>
-		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма.Form" id="2810483d-e6da-4217-b9b4-f404cc054cc7.0" configVersion="820684f9c4deca4e8a5e9c93f78f228700000000"/>
-		<Metadata name="DataProcessor.ТестовыеДанные" id="84c0241d-b738-45b3-8e89-67f46234d558" configVersion="62fd7afc282c21429f46404b1bdf2dfd00000000"/>
-		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма" id="a88b9f88-0843-44f7-a045-ae59180fbd68" configVersion="08a50234158f514e81d15f58a62c61ca00000000"/>
-		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма.Form" id="a88b9f88-0843-44f7-a045-ae59180fbd68.0" configVersion="21c56ca8ff09d84e9d5f01a05e1793a200000000"/>
-		<Metadata name="DataProcessor.ТестовыеДанные.ManagerModule" id="84c0241d-b738-45b3-8e89-67f46234d558.2" configVersion="7720c883a4bcd741929675e11505095b00000000"/>
-		<Metadata name="Enum.ВидыПлатежей" id="362b9623-0ed6-41b9-b407-55701d36de89" configVersion="38ae3488e6374943a4eb17ebd0d42aed00000000">
+		<Metadata name="Catalog.Технологии" id="1defab1c-febd-4cc6-91f1-01cd66d71a12" configVersion="b08de09316eb6f4e9ad349304802c13200000000"/>
+		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки" id="4de9d43a-5ead-4498-a030-088c0e5a702a" configVersion="195061c1525e6b47b569cb462f38b05c00000000"/>
+		<Metadata name="CommonModule.ЗагрузкаИзБиблиотеки.Module" id="4de9d43a-5ead-4498-a030-088c0e5a702a.0" configVersion="595e4b237cd8d6459f9c6cc39674e26e00000000"/>
+		<Metadata name="Configuration.ITLib" id="112c6451-4677-4d11-86fb-ba8b7a22b114" configVersion="08a6b39098a5604f8d8816980a22472900000000"/>
+		<Metadata name="Constant.АдресAPIБиблиотеки" id="c242bfea-3fb8-4144-b7a3-a8e0136f0821" configVersion="67198de87379ad4fb8f91199bc4c702800000000"/>
+		<Metadata name="Constant.ДатаИзмененияПлатежей" id="6a866815-9196-4ee4-a544-051569a5c328" configVersion="1260075138f84e4e8a9db4be4c39454e00000000"/>
+		<Metadata name="Constant.ПоследнийИДСобытия" id="f7471756-db91-448b-8312-d83889f512a5" configVersion="14caad0d929a9e43a361eb0efb77459000000000"/>
+		<Metadata name="Constant.ТокенAPIБиблиотеки" id="756fa660-4051-47b5-ba12-cab7d470a9a3" configVersion="f62195cca3523845ad560bbbb855884600000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки" id="56bc04c9-0300-4c5d-bf5c-039cbc5dc1cd" configVersion="0ccf228913bf55478f1aa1fcd0c6fdf400000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма" id="2810483d-e6da-4217-b9b4-f404cc054cc7" configVersion="785bf61d3f369d4389b00e6a6d5e382900000000"/>
+		<Metadata name="DataProcessor.ЗагрузкаДанныхБиблиотеки.Form.Форма.Form" id="2810483d-e6da-4217-b9b4-f404cc054cc7.0" configVersion="779262d01fb8544aac9628bffcb1f7e900000000"/>
+		<Metadata name="DataProcessor.ТестовыеДанные" id="84c0241d-b738-45b3-8e89-67f46234d558" configVersion="7892dfb0ea872843b311d2847a8d9f8c00000000"/>
+		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма" id="a88b9f88-0843-44f7-a045-ae59180fbd68" configVersion="a5bb4b3a174d3841991e1f0c2dd0412900000000"/>
+		<Metadata name="DataProcessor.ТестовыеДанные.Form.Форма.Form" id="a88b9f88-0843-44f7-a045-ae59180fbd68.0" configVersion="51db5692d74c2c4da8e4d7bdf2ee51f100000000"/>
+		<Metadata name="DataProcessor.ТестовыеДанные.ManagerModule" id="84c0241d-b738-45b3-8e89-67f46234d558.2" configVersion="941b2771c14514489b1f71c1abf5bf7700000000"/>
+		<Metadata name="Enum.ВидыПлатежей" id="362b9623-0ed6-41b9-b407-55701d36de89" configVersion="9d12e5398be18b4592446f2cfed26d2400000000">
 			<Metadata name="Enum.ВидыПлатежей.EnumValue.ВозвратЗаПодписку" id="8bf0a1d9-a5eb-4d85-958d-2c3a09ce9889"/>
 			<Metadata name="Enum.ВидыПлатежей.EnumValue.ОплатаПодписки" id="e8cda18d-cf00-49be-8247-5fc0a64effeb"/>
 		</Metadata>
-		<Metadata name="Enum.СтатусыПлатежа" id="16bad99a-9ab1-4e0a-a60b-1ae2a8bbfc5f" configVersion="cf90ec9209566f43927bf5332b41060400000000">
+		<Metadata name="Enum.СтатусыПлатежа" id="16bad99a-9ab1-4e0a-a60b-1ae2a8bbfc5f" configVersion="82ee1d962a1e6c48acec83d71e892f7800000000">
 			<Metadata name="Enum.СтатусыПлатежа.EnumValue.ОжидаетОплаты" id="b52ea2e8-28dd-4ef2-9c77-7c61a282d15a"/>
 			<Metadata name="Enum.СтатусыПлатежа.EnumValue.Отклонен" id="d6345566-de60-4a73-99dd-76e1d2bac623"/>
 			<Metadata name="Enum.СтатусыПлатежа.EnumValue.Проведен" id="fce5e7f2-3056-46e0-9fc2-4e1ae22006d7"/>
 		</Metadata>
-		<Metadata name="Enum.СтатусыПодписки" id="d91794ec-f17f-4ea1-8f02-71efac05175a" configVersion="463af0f9289d564a8f58db48aba5925600000000">
+		<Metadata name="Enum.СтатусыПодписки" id="d91794ec-f17f-4ea1-8f02-71efac05175a" configVersion="d12f347201dfae479ce7213442c9ba0000000000">
 			<Metadata name="Enum.СтатусыПодписки.EnumValue.Неактивна" id="1935787f-e622-475f-9058-99d0dc75edcc"/>
 			<Metadata name="Enum.СтатусыПодписки.EnumValue.Активна" id="53625eb9-4518-4927-a228-59c956776a4c"/>
 		</Metadata>
-		<Metadata name="InformationRegister.ИсторияПодписок" id="da443ded-33cd-4035-9eda-a615cfd07eb6" configVersion="2c7c5e968d331b468e6e9117a14a9aba00000000">
+		<Metadata name="InformationRegister.ИсторияПодписок" id="da443ded-33cd-4035-9eda-a615cfd07eb6" configVersion="c0d6550fbe5313479dfb45dd3bf2c0a000000000">
 			<Metadata name="InformationRegister.ИсторияПодписок.Attribute.Активных" id="1c5fcda4-0712-4087-a6b2-af28a9b3c080"/>
 			<Metadata name="InformationRegister.ИсторияПодписок.Attribute.Потеряно" id="4229cd8f-df9c-4113-8949-8bafd4d10ae9"/>
 			<Metadata name="InformationRegister.ИсторияПодписок.Dimension.Момент" id="51bc85cb-58f6-40e7-8e02-da6c37ac7784"/>
@@ -55,55 +55,57 @@
 			<Metadata name="InformationRegister.ИсторияПодписок.Attribute.Подключено" id="c38350ba-ffef-4316-9d79-4413049c84bc"/>
 			<Metadata name="InformationRegister.ИсторияПодписок.Attribute.БылоАктивных" id="c47c06e4-41c2-4d66-9f59-a59e0d4a7601"/>
 		</Metadata>
-		<Metadata name="InformationRegister.ОткрытияЧиталки" id="5f3be645-9b00-4e2e-985a-403fbcd29546" configVersion="72ec5959e241f44f85a689ac96c3f7e600000000">
+		<Metadata name="InformationRegister.ОткрытияЧиталки" id="5f3be645-9b00-4e2e-985a-403fbcd29546" configVersion="289108a9ac0ee0438b460dfd138d847100000000">
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Dimension.ИДСобытия" id="0b76ad69-2c68-4c89-94ec-3a0c4f4942d6"/>
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.ВремяОткрытия" id="0ed771c1-5aad-4dee-81b8-884bd6406e2b"/>
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.Книга" id="17529673-94a4-4ddb-a772-02b072a07586"/>
 			<Metadata name="InformationRegister.ОткрытияЧиталки.Attribute.Пользователь" id="beab8017-4bb6-4eed-a6b4-a578980d9d96"/>
 		</Metadata>
-		<Metadata name="Language.Русский" id="e4e2f895-d962-4116-8fb6-131da3771c38" configVersion="73e2444f8a7b714fbce2d841c0e1842400000000"/>
-		<Metadata name="Report.АктивацияПользователей" id="1e1947ea-fd83-4c02-adb8-fd53e27b2e0a" configVersion="a8392cd60a9cf542aef9e0d41818c0dc00000000"/>
-		<Metadata name="Report.АктивацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="3209d78f-d10a-482a-856d-ae0713c89741" configVersion="be5824a5d2e74e4e9be8e5aeffc9c04800000000"/>
-		<Metadata name="Report.АктивацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="3209d78f-d10a-482a-856d-ae0713c89741.0" configVersion="a6ebaac8abf6e44cbf9688e6dd1ed0a500000000"/>
-		<Metadata name="Report.АктивностьПользователей" id="03a01d78-93fa-4aed-8ee1-de03c13c2a7d" configVersion="325d312a4e436f4ea984537ea7e9ee4c00000000"/>
-		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="1d043225-513c-4e70-b4c6-7043c98772ae" configVersion="a58f88e96bab1f40b1eb730332cf2e4d00000000"/>
-		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="1d043225-513c-4e70-b4c6-7043c98772ae.0" configVersion="457813653a9785498c1befb66f49d4e900000000"/>
-		<Metadata name="Report.ВовлечённостьПользователей" id="8ee4e097-8368-4627-8c9c-8ec6c383a106" configVersion="cb31341946efc441a77c763eeab3d24b00000000"/>
-		<Metadata name="Report.ВовлечённостьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="87dc70aa-8c97-46e7-8d08-598410d0ef9f" configVersion="72454585b4e7e8408d24ff12936eb20800000000"/>
-		<Metadata name="Report.ВовлечённостьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="87dc70aa-8c97-46e7-8d08-598410d0ef9f.0" configVersion="c1895bc6a7f20740abfefd509e8d031b00000000"/>
-		<Metadata name="Report.ДинамикаПодписок" id="ebe5ffdc-8f67-47f4-9465-fb1e2822d4d9" configVersion="b32085f4fa89e64aa01e2bafda0d513f00000000"/>
-		<Metadata name="Report.ДинамикаПодписок.Template.ОсновнаяСхемаКомпоновкиДанных" id="aff36f4f-3d58-4e35-afaa-bd1d3e85b807" configVersion="5b1dc147cc150e4ea843706f6bf55ac000000000"/>
-		<Metadata name="Report.ДинамикаПодписок.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="aff36f4f-3d58-4e35-afaa-bd1d3e85b807.0" configVersion="d9fbbd9be2fdae4593c2d0fa6be54c0400000000"/>
-		<Metadata name="Report.МонетизацияПользователей" id="73fa2e0d-9d65-497e-b947-f9b9cad3b66d" configVersion="76635617a605fd4284675685d95f3a7600000000"/>
-		<Metadata name="Report.МонетизацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="d6f408d6-26db-49df-91ba-f3e66e9e9435" configVersion="ebfb24adc881124bbd8eeaa11c70b55000000000"/>
-		<Metadata name="Report.МонетизацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="d6f408d6-26db-49df-91ba-f3e66e9e9435.0" configVersion="caee634d4f16d84a8996b7b68467d91f00000000"/>
-		<Metadata name="Report.ОткрытияПоКнигам" id="121e5ab6-aca1-4cfd-a798-55a43912e89d" configVersion="660c644e3ddfd14e97efd845be7ad0a100000000"/>
-		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d" configVersion="b4bc2e7bd857764b9905096cf7ce046100000000"/>
-		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d.0" configVersion="67948ece5ad1444488972dddf2919ce100000000"/>
-		<Metadata name="Report.ПлатежиЗаПериод" id="2b1c6386-3d38-4fcf-b83a-f6f0fa19d6dc" configVersion="a4f2aa1dedae9e4abe6d21b9d081729c00000000"/>
-		<Metadata name="Report.ПлатежиЗаПериод.Template.ОсновнаяСхемаКомпоновкиДанных" id="eb6ce22a-ef3a-4ab3-a72a-82f8d6c64f77" configVersion="f159f3ad300f3b49b507ea746f2606ea00000000"/>
-		<Metadata name="Report.ПлатежиЗаПериод.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="eb6ce22a-ef3a-4ab3-a72a-82f8d6c64f77.0" configVersion="9d20d28657faf441b6fe7d88a8450d1b00000000"/>
-		<Metadata name="Report.ПодпискиПоСтатусам" id="b07c5a1f-ae5a-454f-b392-6509ab446c3f" configVersion="0926b2d09b3cc942b42a949d4f600d6100000000"/>
-		<Metadata name="Report.ПодпискиПоСтатусам.Template.ОсновнаяСхемаКомпоновкиДанных" id="3ee8f2f8-5306-47e0-a870-99a5cd366440" configVersion="8b2595d7e78b634fa9f90018aec1f6d900000000"/>
-		<Metadata name="Report.ПодпискиПоСтатусам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="3ee8f2f8-5306-47e0-a870-99a5cd366440.0" configVersion="bac765e856c0aa45ac71a3c8bc74b71d00000000"/>
-		<Metadata name="Report.ТопКнигЗаНеделю" id="fd351aa7-8303-43ac-9e48-16f2745cbd47" configVersion="038644f209ffa642b1264bb7a2b2a76d00000000"/>
-		<Metadata name="Report.ТопКнигЗаНеделю.Template.ОсновнаяСхемаКомпоновкиДанных" id="6d33f8c7-b15b-49cc-a478-cef90a53c88b" configVersion="df90091e9639e848ba62603546168ac300000000"/>
-		<Metadata name="Report.ТопКнигЗаНеделю.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="6d33f8c7-b15b-49cc-a478-cef90a53c88b.0" configVersion="59f2012ee7ac5246a13d336413bbfe5000000000"/>
-		<Metadata name="Report.УдержаниеПользователей" id="462e1151-f3a3-401e-8a36-df72d4dde3d8" configVersion="c107b20842201843937eb87410ac657f00000000"/>
-		<Metadata name="Report.УдержаниеПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="7af217fa-7323-4ac5-bcb3-aaa3636abc83" configVersion="62fc0a4752041f4196eb0fd3fa7c651800000000"/>
-		<Metadata name="Report.УдержаниеПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="7af217fa-7323-4ac5-bcb3-aaa3636abc83.0" configVersion="e3327b6768d1b84baca42124b5f4e99300000000"/>
-		<Metadata name="Report.ФинансовыеПоказатели" id="b803469d-5749-4d83-8bb5-de58e0265a3b" configVersion="52c8ad0e17ea6f4fbc3d05879d8a341200000000"/>
-		<Metadata name="Report.ФинансовыеПоказатели.Template.ОсновнаяСхемаКомпоновкиДанных" id="8991af28-1953-4e75-ae96-9cd11f94d7d5" configVersion="90d054b6bc82a941aa326cfd2b3c23df00000000"/>
-		<Metadata name="Report.ФинансовыеПоказатели.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="8991af28-1953-4e75-ae96-9cd11f94d7d5.0" configVersion="f040c271b6cc8c40943c1e339861a59000000000"/>
-		<Metadata name="Report.ЭффективностьКаталога" id="a749cfc8-1f5c-4e7c-96e8-4cd35abc48c5" configVersion="4171efb734cae44c88bf029b0c7f4e8900000000"/>
-		<Metadata name="Report.ЭффективностьКаталога.Template.ОсновнаяСхемаКомпоновкиДанных" id="34c6045a-df86-4e41-926c-ead7c1a05f61" configVersion="0631ecd0d4f2b84296648570a3a71b3f00000000"/>
-		<Metadata name="Report.ЭффективностьКаталога.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="34c6045a-df86-4e41-926c-ead7c1a05f61.0" configVersion="b07922d0f30d0c4ebd3df813ac5c51be00000000"/>
-		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="6a9a0fa547dde743abbe8860cb7daa0a00000000"/>
-		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="40b9671c64f8ad489f7d811f46d1f07100000000"/>
-		<Metadata name="Subsystem.Каталог" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="241715456a76324e9cfd2c64c130c9aa00000000"/>
-		<Metadata name="Subsystem.ОбменИСервис" id="541106b0-fe68-4f6b-b7ed-433e08d7c368" configVersion="cbf281567e262b47a9985572226b831500000000"/>
-		<Metadata name="Subsystem.Подписки" id="913bc50d-2039-41e5-b4ca-94426504c5b5" configVersion="62d3aceb487b1148ba6cc19a4c8fb82400000000"/>
-		<Metadata name="Subsystem.Финансы" id="7d50a0e7-aec2-4551-a149-f5c916fe755d" configVersion="2cb5d4b2bfaef348a88c5b401aa405fd00000000"/>
-		<Metadata name="Subsystem.Читатели" id="60d03c3b-6925-4696-a13c-f6ce3f40b57b" configVersion="49e5eb85c5f6274886ddfdb785ec167600000000"/>
+		<Metadata name="Language.Русский" id="e4e2f895-d962-4116-8fb6-131da3771c38" configVersion="b5e8ea154bb03f41bf8f58939e858d7100000000"/>
+		<Metadata name="Report.АктивацияПользователей" id="1e1947ea-fd83-4c02-adb8-fd53e27b2e0a" configVersion="0eb3fa9563ffad48ac6550b8d37e9fd400000000"/>
+		<Metadata name="Report.АктивацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="3209d78f-d10a-482a-856d-ae0713c89741" configVersion="b92eb8a6f5a6f345a64ed6c5916e598a00000000"/>
+		<Metadata name="Report.АктивацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="3209d78f-d10a-482a-856d-ae0713c89741.0" configVersion="2e2411fc30eeb542a1149dfedccfc1ca00000000"/>
+		<Metadata name="Report.АктивностьПользователей" id="03a01d78-93fa-4aed-8ee1-de03c13c2a7d" configVersion="0b6dc57e5df69f48be1e0bd265f7703f00000000"/>
+		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="1d043225-513c-4e70-b4c6-7043c98772ae" configVersion="9e647a73818f2142bd854458cc0a7afe00000000"/>
+		<Metadata name="Report.АктивностьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="1d043225-513c-4e70-b4c6-7043c98772ae.0" configVersion="9306b0f6502b0f4d8839ef6cdc000ced00000000"/>
+		<Metadata name="Report.ВовлечённостьПользователей" id="8ee4e097-8368-4627-8c9c-8ec6c383a106" configVersion="0a10b54fa1310d4a90955d6b372c38a700000000"/>
+		<Metadata name="Report.ВовлечённостьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="87dc70aa-8c97-46e7-8d08-598410d0ef9f" configVersion="5964df9107108145baf982951f9ad21800000000"/>
+		<Metadata name="Report.ВовлечённостьПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="87dc70aa-8c97-46e7-8d08-598410d0ef9f.0" configVersion="54a90bff090cbc4abb545c8a35d31e3500000000"/>
+		<Metadata name="Report.ДинамикаПодписок" id="ebe5ffdc-8f67-47f4-9465-fb1e2822d4d9" configVersion="018b24a38bef684a938c728000ac58ea00000000"/>
+		<Metadata name="Report.ДинамикаПодписок.Template.ОсновнаяСхемаКомпоновкиДанных" id="aff36f4f-3d58-4e35-afaa-bd1d3e85b807" configVersion="f96e7a390e50834c9227a8c953003bc700000000"/>
+		<Metadata name="Report.ДинамикаПодписок.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="aff36f4f-3d58-4e35-afaa-bd1d3e85b807.0" configVersion="39864d927bff3d4f8b628f0de96742dd00000000"/>
+		<Metadata name="Report.МонетизацияПользователей" id="73fa2e0d-9d65-497e-b947-f9b9cad3b66d" configVersion="8f0309d26f970042a48cd5a970d7b8a200000000"/>
+		<Metadata name="Report.МонетизацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="d6f408d6-26db-49df-91ba-f3e66e9e9435" configVersion="07c2998133e8f54eaa3edc66e90c11ab00000000"/>
+		<Metadata name="Report.МонетизацияПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="d6f408d6-26db-49df-91ba-f3e66e9e9435.0" configVersion="0ca5fa47f3b72a4381adbade8f99306500000000"/>
+		<Metadata name="Report.ОткрытияПоКнигам" id="121e5ab6-aca1-4cfd-a798-55a43912e89d" configVersion="6922499e367fae4fb8d236f3172a97e000000000"/>
+		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d" configVersion="14e46b597c038647ae9b15448467a45a00000000"/>
+		<Metadata name="Report.ОткрытияПоКнигам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="fb19fbe9-e3da-44ce-9041-f6becb6ffe6d.0" configVersion="09ace41c92e0d74fbdcebb0edf4b741600000000"/>
+		<Metadata name="Report.ПлатежиЗаПериод" id="2b1c6386-3d38-4fcf-b83a-f6f0fa19d6dc" configVersion="216ac9adfa3c4c4894c4b8b0dae83d5200000000"/>
+		<Metadata name="Report.ПлатежиЗаПериод.Template.ОсновнаяСхемаКомпоновкиДанных" id="eb6ce22a-ef3a-4ab3-a72a-82f8d6c64f77" configVersion="53c69c0bb3f01747a8df510337213ab600000000"/>
+		<Metadata name="Report.ПлатежиЗаПериод.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="eb6ce22a-ef3a-4ab3-a72a-82f8d6c64f77.0" configVersion="b2e639107d2e714faef5eac0e95d8e0100000000"/>
+		<Metadata name="Report.ПодпискиПоСтатусам" id="b07c5a1f-ae5a-454f-b392-6509ab446c3f" configVersion="f52206236d9999488c2163765322679d00000000"/>
+		<Metadata name="Report.ПодпискиПоСтатусам.Template.ОсновнаяСхемаКомпоновкиДанных" id="3ee8f2f8-5306-47e0-a870-99a5cd366440" configVersion="2cb32038a8e50f4eb1f845f36079802b00000000"/>
+		<Metadata name="Report.ПодпискиПоСтатусам.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="3ee8f2f8-5306-47e0-a870-99a5cd366440.0" configVersion="cca427b7269aeb48bcf24d2af2279ae500000000"/>
+		<Metadata name="Report.ТопКнигЗаНеделю" id="fd351aa7-8303-43ac-9e48-16f2745cbd47" configVersion="220f154bcac4ff4d8b3512c967e0f63b00000000"/>
+		<Metadata name="Report.ТопКнигЗаНеделю.Template.ОсновнаяСхемаКомпоновкиДанных" id="6d33f8c7-b15b-49cc-a478-cef90a53c88b" configVersion="013c9e4333a93344bf388ba55dd60a7a00000000"/>
+		<Metadata name="Report.ТопКнигЗаНеделю.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="6d33f8c7-b15b-49cc-a478-cef90a53c88b.0" configVersion="422836eacaae4b46a39c9dcf8375902000000000"/>
+		<Metadata name="Report.УдержаниеПользователей" id="462e1151-f3a3-401e-8a36-df72d4dde3d8" configVersion="3253aee3d59947478241fe9c3b087b8700000000"/>
+		<Metadata name="Report.УдержаниеПользователей.Template.ОсновнаяСхемаКомпоновкиДанных" id="7af217fa-7323-4ac5-bcb3-aaa3636abc83" configVersion="245542f3bb6ba540a385c8b277e3ffb900000000"/>
+		<Metadata name="Report.УдержаниеПользователей.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="7af217fa-7323-4ac5-bcb3-aaa3636abc83.0" configVersion="4110d9bdb4011e4b8eb0d4d11c0d971200000000"/>
+		<Metadata name="Report.ФинансовыеПоказатели" id="b803469d-5749-4d83-8bb5-de58e0265a3b" configVersion="dbd85286f0a6164d9c17de48e8a1c77500000000"/>
+		<Metadata name="Report.ФинансовыеПоказатели.Template.ОсновнаяСхемаКомпоновкиДанных" id="8991af28-1953-4e75-ae96-9cd11f94d7d5" configVersion="e03de3aac6e95342927de47cfc2fb2ff00000000"/>
+		<Metadata name="Report.ФинансовыеПоказатели.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="8991af28-1953-4e75-ae96-9cd11f94d7d5.0" configVersion="31d3126f1245a9438e3d7aa0f6c8449f00000000"/>
+		<Metadata name="Report.ЭффективностьКаталога" id="a749cfc8-1f5c-4e7c-96e8-4cd35abc48c5" configVersion="7d9932ffacbf3c43883625e416aae7f100000000"/>
+		<Metadata name="Report.ЭффективностьКаталога.Template.ОсновнаяСхемаКомпоновкиДанных" id="34c6045a-df86-4e41-926c-ead7c1a05f61" configVersion="e6f0ede0999a6e46b94fc97bf66630f600000000"/>
+		<Metadata name="Report.ЭффективностьКаталога.Template.ОсновнаяСхемаКомпоновкиДанных.Template" id="34c6045a-df86-4e41-926c-ead7c1a05f61.0" configVersion="a241982caa44d242bcec5e3e922b03f800000000"/>
+		<Metadata name="Role.Директор" id="8446b263-9c93-47ea-b263-d9713645f80d" configVersion="040a3969b63f5a44969101cdff551aa400000000"/>
+		<Metadata name="Role.Директор.Rights" id="8446b263-9c93-47ea-b263-d9713645f80d.0" configVersion="afd0df05b7047c4fa62fde9c2d096c8d00000000"/>
+		<Metadata name="Role.ПолныеПрава" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87" configVersion="9571f8ee5b369445810dd475fe6946d500000000"/>
+		<Metadata name="Role.ПолныеПрава.Rights" id="fbdc5a34-98ca-476e-84f5-3f5e391b4b87.0" configVersion="d42716a61df8e84288ae44311d7d636900000000"/>
+		<Metadata name="Subsystem.Каталог" id="03853cee-08f0-4bef-8c40-115925604c4b" configVersion="131749b1ddda4243b7b0bb5a496c470200000000"/>
+		<Metadata name="Subsystem.ОбменИСервис" id="541106b0-fe68-4f6b-b7ed-433e08d7c368" configVersion="0081fdcacec19d4b9717db325b854c4400000000"/>
+		<Metadata name="Subsystem.Подписки" id="913bc50d-2039-41e5-b4ca-94426504c5b5" configVersion="7a877464b28f374b8949f11c1842515800000000"/>
+		<Metadata name="Subsystem.Финансы" id="7d50a0e7-aec2-4551-a149-f5c916fe755d" configVersion="792ff8a3cc636141a84fcccade79641600000000"/>
+		<Metadata name="Subsystem.Читатели" id="60d03c3b-6925-4696-a13c-f6ce3f40b57b" configVersion="2ebf884525f0384ab7ee76af65330f4c00000000"/>
 	</ConfigVersions>
 </ConfigDumpInfo>

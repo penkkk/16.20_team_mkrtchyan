@@ -270,6 +270,7 @@
 			<Subsystem>Финансы</Subsystem>
 			<Subsystem>ОбменИСервис</Subsystem>
 			<Role>ПолныеПрава</Role>
+			<Role>Директор</Role>
 			<CommonModule>ЗагрузкаИзБиблиотеки</CommonModule>
 			<Constant>АдресAPIБиблиотеки</Constant>
 			<Constant>ТокенAPIБиблиотеки</Constant>
