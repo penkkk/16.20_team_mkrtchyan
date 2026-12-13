@@ -279,6 +279,7 @@
 			<Enum>ВидыПлатежей</Enum>
 			<Enum>СтатусыПлатежа</Enum>
 			<Report>ОткрытияПоКнигам</Report>
+			<Report>ТопКнигЗаНеделю</Report>
 			<Report>ПодпискиПоСтатусам</Report>
 			<Report>ПлатежиЗаПериод</Report>
 			<Report>АктивностьПользователей</Report>
