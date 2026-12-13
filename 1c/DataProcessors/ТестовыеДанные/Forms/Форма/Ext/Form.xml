@@ -3,13 +3,14 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<ChildItems>
 		<LabelDecoration name="Описание" id="5">
-			<Title>
+			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>500 читателей, 120 книг и 12 месяцев истории чтения, подписок и платежей.
 Повторная загрузка заменит демо-данные. В отчётах они учитываются вместе с данными библиотеки.</v8:content>
 				</v8:item>
 			</Title>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="7"/>
 			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="6"/>
 		</LabelDecoration>
 		<Button name="Заполнить" id="1">
