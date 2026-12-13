@@ -119,11 +119,11 @@ func (r *fakeRepository) List(_ context.Context, input bookrepo.ListInput) ([]bo
 func TestListPagination(t *testing.T) {
 	repo := &fakeRepository{listBooks: []bookrepo.Book{{ID: "1"}, {ID: "2"}, {ID: "3"}}}
 	service := NewBookService(repo, &fakeStorage{}, testBooksBucket, testCoversBucket)
-	result, err := service.List(context.Background(), ListInput{Limit: 2, Offset: 4, Search: "go", Topic: "Go"})
+	result, err := service.List(context.Background(), ListInput{Limit: 2, Offset: 4, Search: "go", Topic: "Go", TitleAuthorOnly: true})
 	if err != nil || len(result.Books) != 2 || !result.HasMore {
 		t.Fatalf("result: %+v, error: %v", result, err)
 	}
-	if repo.listInput.Limit != 3 || repo.listInput.Offset != 4 || repo.listInput.Search != "go" || repo.listInput.Topic != "Go" {
+	if repo.listInput.Limit != 3 || repo.listInput.Offset != 4 || repo.listInput.Search != "go" || repo.listInput.Topic != "Go" || !repo.listInput.TitleAuthorOnly {
 		t.Fatalf("input: %+v", repo.listInput)
 	}
 }

@@ -122,17 +122,21 @@ func (q *Queries) GetBookForReader(ctx context.Context, arg GetBookForReaderPara
 const listBooks = `-- name: ListBooks :many
 SELECT id::text, title, author, description, access_level, level, topic
 FROM books
-WHERE ($1::text = '' OR strpos(lower(title), lower($1::text)) > 0 OR strpos(lower(author), lower($1::text)) > 0 OR strpos(lower(topic), lower($1::text)) > 0)
-  AND ($2::text = '' OR lower(topic) = lower($2::text))
+WHERE ($1::text = ''
+    OR strpos(lower(title), lower($1::text)) > 0
+    OR strpos(lower(author), lower($1::text)) > 0
+    OR (NOT $2::boolean AND strpos(lower(topic), lower($1::text)) > 0))
+  AND ($3::text = '' OR lower(topic) = lower($3::text))
 ORDER BY created_at DESC, id DESC
-LIMIT $4::bigint OFFSET $3::bigint
+LIMIT $5::bigint OFFSET $4::bigint
 `
 
 type ListBooksParams struct {
-	Search     string
-	Topic      string
-	PageOffset int64
-	PageLimit  int64
+	Search          string
+	TitleAuthorOnly bool
+	Topic           string
+	PageOffset      int64
+	PageLimit       int64
 }
 
 type ListBooksRow struct {
@@ -148,6 +152,7 @@ type ListBooksRow struct {
 func (q *Queries) ListBooks(ctx context.Context, arg ListBooksParams) ([]ListBooksRow, error) {
 	rows, err := q.db.Query(ctx, listBooks,
 		arg.Search,
+		arg.TitleAuthorOnly,
 		arg.Topic,
 		arg.PageOffset,
 		arg.PageLimit,

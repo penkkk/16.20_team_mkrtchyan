@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { installApi } from './api-fixture'
 
-test('home searches book contents anonymously through the search API', async ({ page }) => {
+test('a shared content search link opens PDF results anonymously', async ({ page }) => {
   const api = await installApi(page)
   api.books[0].description = 'Уникальная фраза & примеры'
-  await page.goto('/')
-  await page.getByRole('textbox', { name: 'Поиск книг', exact: true }).fill('  Уникальная фраза & примеры  ')
-  await page.getByRole('textbox', { name: 'Поиск книг', exact: true }).press('Enter')
+  await page.goto(`/catalog?${new URLSearchParams({ q: '  Уникальная фраза & примеры  ' })}`)
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
   await expect(page.getByText('Фрагмент содержимого: Уникальная фраза & примеры', { exact: true })).toBeVisible()
   await expect(page.getByText('Без входа поиск доступен по бесплатным книгам.')).toBeVisible()
@@ -97,13 +95,15 @@ test('expired search token is refreshed before retrying', async ({ page }) => {
 
 test('logout does not reuse authenticated search results', async ({ page }) => {
   const api = await installApi(page, { authenticated: true })
-  await page.goto('/catalog?q=Python')
+  const phrase = 'Уникальный фрагмент книги'
+  api.books[0].description = phrase
+  await page.goto(`/catalog?${new URLSearchParams({ q: phrase })}`)
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Профиль', exact: true }).click()
   await page.getByRole('button', { name: 'Выйти из аккаунта', exact: true }).click()
   await expect(page).toHaveURL((url) => url.pathname === '/login')
   await page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('link', { name: 'Каталог', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Поиск по содержимому книг' }).fill('Python')
+  await page.getByRole('textbox', { name: 'Поиск книг' }).fill(phrase)
   await page.getByRole('button', { name: 'Найти', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
   expect(api.searchRequests).toHaveLength(2)

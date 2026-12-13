@@ -33,10 +33,11 @@ type UploadResult struct {
 }
 
 type ListInput struct {
-	Search string
-	Topic  string
-	Limit  int
-	Offset int
+	Search          string
+	Topic           string
+	Limit           int
+	Offset          int
+	TitleAuthorOnly bool
 }
 
 type Book struct {

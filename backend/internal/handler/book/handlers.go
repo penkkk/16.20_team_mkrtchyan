@@ -119,7 +119,10 @@ func (h *Handler) list(c *gin.Context) {
 			return
 		}
 	}
-	result, err := h.service.List(c.Request.Context(), bookservice.ListInput{Limit: limit, Offset: offset, Search: strings.TrimSpace(c.Query("search")), Topic: strings.TrimSpace(c.Query("topic"))})
+	result, err := h.service.List(c.Request.Context(), bookservice.ListInput{
+		Limit: limit, Offset: offset, Search: strings.TrimSpace(c.Query("search")), Topic: strings.TrimSpace(c.Query("topic")),
+		TitleAuthorOnly: c.Query("title_author_only") == "true",
+	})
 	if err != nil {
 		log.Printf("list books: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{errorKey: "could not load books"})

@@ -4,6 +4,8 @@ import { parseCatalogSearch } from '../src/features/catalog/model/catalog-search
 
 test('catalog search accepts shared links and ignores invalid page values', () => {
   expect(parseCatalogSearch({ q: ' Python ', page: '2' })).toEqual({ q: 'Python', page: 2 })
+  expect(parseCatalogSearch({ search: ' Python ', page: '7' })).toEqual({ search: 'Python', page: 7 })
+  expect(parseCatalogSearch({ q: ' Python ', page: '7' })).toEqual({ q: 'Python' })
   for (const page of [-1, 0, 'abc', 'Infinity', 1.5, {}, [], Number.MAX_SAFE_INTEGER]) {
     expect(parseCatalogSearch({ q: '', page })).toEqual({})
   }

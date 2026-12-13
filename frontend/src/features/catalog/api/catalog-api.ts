@@ -2,8 +2,12 @@ import { bookPageSize, type CatalogPage } from '../model/book'
 import { optionalAuthenticatedFetch } from '@/features/auth/api/auth-api'
 import type { ContentSearchResult } from '../model/content-search'
 
-export async function listCatalogBooks(offset: number, signal?: AbortSignal): Promise<CatalogPage> {
+export async function listCatalogBooks(offset: number, search: string, signal?: AbortSignal): Promise<CatalogPage> {
   const params = new URLSearchParams({ limit: String(bookPageSize), offset: String(offset) })
+  if (search) {
+    params.set('search', search)
+    params.set('title_author_only', 'true')
+  }
   const response = await fetch(`/api/v1/books?${params}`, { signal })
   if (!response.ok) throw new Error('Не удалось загрузить каталог. Попробуйте ещё раз.')
   return response.json() as Promise<CatalogPage>

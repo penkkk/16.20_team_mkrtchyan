@@ -6,7 +6,10 @@ RETURNING id::text;
 -- name: ListBooks :many
 SELECT id::text, title, author, description, access_level, level, topic
 FROM books
-WHERE (sqlc.arg(search)::text = '' OR strpos(lower(title), lower(sqlc.arg(search)::text)) > 0 OR strpos(lower(author), lower(sqlc.arg(search)::text)) > 0 OR strpos(lower(topic), lower(sqlc.arg(search)::text)) > 0)
+WHERE (sqlc.arg(search)::text = ''
+    OR strpos(lower(title), lower(sqlc.arg(search)::text)) > 0
+    OR strpos(lower(author), lower(sqlc.arg(search)::text)) > 0
+    OR (NOT sqlc.arg(title_author_only)::boolean AND strpos(lower(topic), lower(sqlc.arg(search)::text)) > 0))
   AND (sqlc.arg(topic)::text = '' OR lower(topic) = lower(sqlc.arg(topic)::text))
 ORDER BY created_at DESC, id DESC
 LIMIT sqlc.arg(page_limit)::bigint OFFSET sqlc.arg(page_offset)::bigint;

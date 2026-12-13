@@ -3,16 +3,73 @@ import { installApi } from './api-fixture'
 
 test('invalid URL parameters fall back to an unfiltered first page', async ({ page }) => {
   const api = await installApi(page)
-  await page.goto('/catalog?q=%7B%22invalid%22%3Atrue%7D&page=-5')
-  await expect(page.getByRole('textbox', { name: 'Поиск по содержимому книг' })).toHaveValue('')
+  await page.goto('/catalog?search=%5B1%5D&q=%7B%22invalid%22%3Atrue%7D&page=-5')
+  await expect(page.getByRole('textbox', { name: 'Поиск книг' })).toHaveValue('')
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
   expect(new URLSearchParams(api.catalogRequests[0]).get('offset')).toBe('0')
+})
+
+test('home searches by title and the catalog can search by author even when content search is unavailable', async ({ page }) => {
+  const api = await installApi(page)
+  api.books[0].title = 'Эффективный Go'
+  api.books[0].author = 'Роб Пайк'
+  api.searchError = true
+  await page.goto('/')
+  await expect(page.getByRole('search').getByRole('combobox')).toHaveCount(0)
+  const homeSearch = page.getByRole('textbox', { name: 'Поиск книг', exact: true })
+  await homeSearch.fill('эффективный')
+  await homeSearch.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Эффективный Go', exact: true })).toBeVisible()
+  await expect(page.getByRole('search').getByRole('combobox')).toHaveCount(0)
+  expect(new URLSearchParams(api.catalogRequests.at(-1)).get('search')).toBe('эффективный')
+
+  const catalogSearch = page.getByRole('textbox', { name: 'Поиск книг' })
+  await catalogSearch.fill('Роб Пайк')
+  await page.getByRole('button', { name: 'Найти', exact: true }).click()
+  await expect(page).toHaveURL((url) => url.searchParams.get('search') === 'Роб Пайк')
+  await expect(page.getByRole('heading', { name: 'Эффективный Go', exact: true })).toBeVisible()
+  expect(new URLSearchParams(api.catalogRequests.at(-1)).get('search')).toBe('Роб Пайк')
+  expect(api.searchRequests).toHaveLength(0)
+})
+
+test('default search looks inside PDFs after an empty title and author search', async ({ page }) => {
+  const api = await installApi(page)
+  const phrase = 'Уникальная фраза'
+  for (const book of api.books) {
+    book.topic = phrase
+    book.description = phrase
+  }
+  const responses: string[] = []
+  page.on('response', (response) => {
+    const path = new URL(response.url()).pathname
+    if (response.ok() && (path === '/api/v1/books' || path === '/api/v1/search')) responses.push(path)
+  })
+  await page.goto('/')
+  const search = page.getByRole('textbox', { name: 'Поиск книг' })
+  await search.fill(phrase)
+  await search.press('Enter')
+  await expect(page.getByRole('link', { name: 'Открыть страницу 7 книги «Python 01»' })).toBeVisible()
+  expect(responses).toEqual(['/api/v1/books', '/api/v1/search'])
+  expect(new URLSearchParams(api.catalogRequests[0]).get('title_author_only')).toBe('true')
+
+  await page.getByRole('button', { name: 'Далее', exact: true }).click()
+  await expect(page.getByRole('link', { name: 'Открыть страницу 7 книги «Python 21»' })).toBeVisible()
+  expect(responses).toEqual(['/api/v1/books', '/api/v1/search', '/api/v1/search'])
+  expect(new URLSearchParams(api.searchRequests[1].params).get('offset')).toBe('20')
+})
+
+test('an empty later catalog page does not trigger content search when the catalog has matches', async ({ page }) => {
+  const api = await installApi(page)
+  await page.goto('/catalog?search=Python&page=3')
+  await expect(page.getByRole('heading', { name: 'Книги не найдены', exact: true })).toBeVisible()
+  expect(new Set(api.catalogRequests.map((params) => new URLSearchParams(params).get('offset')))).toEqual(new Set(['0', '40']))
+  expect(api.searchRequests).toHaveLength(0)
 })
 
 test('catalog restores query and page after reload and browser navigation', async ({ page }) => {
   await installApi(page)
   await page.goto('/catalog?q=Python&page=2')
-  const search = page.getByRole('textbox', { name: 'Поиск по содержимому книг' })
+  const search = page.getByRole('textbox', { name: 'Поиск книг' })
   await expect(search).toHaveValue('Python')
   await expect(page.getByRole('heading', { name: 'Python 21', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Назад', exact: true }).click()
@@ -68,12 +125,14 @@ test('uploading a book invalidates the public catalog and keeps the existing API
   await expect(page.getByRole('heading', { name: 'Новая книга', exact: true })).toBeVisible()
 })
 
-test('catalog recovers after a failed request', async ({ page }) => {
+test('a failed catalog search can be retried without falling back to content search', async ({ page }) => {
   const api = await installApi(page)
   api.catalogError = true
-  await page.goto('/catalog')
-  await expect(page.getByRole('heading', { name: 'Не удалось загрузить каталог' })).toBeVisible()
+  await page.goto('/catalog?search=Python')
+  await expect(page.getByRole('heading', { name: 'Не удалось выполнить поиск' })).toBeVisible()
+  expect(api.searchRequests).toHaveLength(0)
   api.catalogError = false
   await page.getByRole('button', { name: 'Повторить', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Python 01', exact: true })).toBeVisible()
+  expect(api.searchRequests).toHaveLength(0)
 })

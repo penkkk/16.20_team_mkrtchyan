@@ -79,17 +79,19 @@ func (s *fakeService) List(_ context.Context, input bookservice.ListInput) (book
 func TestListRoute(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	for _, tt := range []struct {
-		name, url  string
-		authStatus int
-		status     int
-		calls      int
+		name, url       string
+		authStatus      int
+		status          int
+		calls           int
+		titleAuthorOnly bool
 	}{
-		{"public catalog", "/api/v1/books?search=go", 401, 200, 1},
-		{"valid", "/api/v1/admin/books?limit=10&offset=20&search=go&topic=Go", 0, 200, 1},
-		{"invalid limit", "/api/v1/admin/books?limit=101", 0, 400, 0},
-		{"invalid offset", "/api/v1/admin/books?offset=-1", 0, 400, 0},
-		{"unauthorized", "/api/v1/admin/books", 401, 401, 0},
-		{"not admin", "/api/v1/admin/books", 403, 403, 0},
+		{"public catalog", "/api/v1/books?search=go", 401, 200, 1, false},
+		{"title and author", "/api/v1/books?search=go&title_author_only=true", 401, 200, 1, true},
+		{"valid", "/api/v1/admin/books?limit=10&offset=20&search=go&topic=Go", 0, 200, 1, false},
+		{"invalid limit", "/api/v1/admin/books?limit=101", 0, 400, 0, false},
+		{"invalid offset", "/api/v1/admin/books?offset=-1", 0, 400, 0, false},
+		{"unauthorized", "/api/v1/admin/books", 401, 401, 0, false},
+		{"not admin", "/api/v1/admin/books", 403, 403, 0, false},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			svc := &fakeService{}
@@ -114,9 +116,13 @@ func TestListRoute(t *testing.T) {
 			if recorder.Code != tt.status || svc.calls != tt.calls {
 				t.Fatalf("status %d, calls %d", recorder.Code, svc.calls)
 			}
+			if svc.input.TitleAuthorOnly != tt.titleAuthorOnly {
+				t.Fatalf("input: %+v", svc.input)
+			}
 			if tt.name == "valid" {
-				if svc.input.Limit != 10 || svc.input.Offset != 20 || svc.input.Search != "go" || svc.input.Topic != "Go" {
-					t.Fatalf("input: %+v", svc.input)
+				wantInput := bookservice.ListInput{Limit: 10, Offset: 20, Search: "go", Topic: "Go"}
+				if svc.input != wantInput {
+					t.Fatalf("input: got %+v, want %+v", svc.input, wantInput)
 				}
 				var result ListResponse
 				if err := json.Unmarshal(recorder.Body.Bytes(), &result); err != nil || len(result.Books) != 1 || !result.HasMore || result.Books[0].Title != "Go" {
