@@ -32,6 +32,19 @@ test('home searches by title and the catalog can search by author even when cont
   expect(api.searchRequests).toHaveLength(0)
 })
 
+test('a shared q link finds the matching author without requesting PDF results', async ({ page }) => {
+  const api = await installApi(page)
+  const author = 'Дэниел Джей Барретт'
+  Object.assign(api.books[0], { title: 'Linux Карманный справочник', author, description: author })
+  Object.assign(api.books[1], { title: 'Колобок', author: 'Народ', description: author })
+
+  await page.goto(`/catalog?${new URLSearchParams({ q: author })}`)
+
+  await expect(page.getByRole('heading', { name: 'Linux Карманный справочник', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Колобок', exact: true })).toHaveCount(0)
+  expect(api.searchRequests).toHaveLength(0)
+})
+
 test('default search looks inside PDFs after an empty title and author search', async ({ page }) => {
   const api = await installApi(page)
   const phrase = 'Уникальная фраза'

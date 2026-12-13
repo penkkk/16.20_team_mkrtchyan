@@ -8,19 +8,17 @@ import { Input } from '@/components/ui/input'
 import { currentUserQueryKey, getCurrentUser } from '@/features/auth/api/auth-api'
 import { listCatalogBooks, searchBooks } from '../api/catalog-api'
 import { bookAccessLabels, bookPageSize, bookQueryKeys, type CatalogBook } from '../model/book'
-import { catalogSearchParams, type SearchScope } from '../model/catalog-search'
 import { maxSearchLength, maxSearchOffset, type SearchHit } from '../model/content-search'
 
-export function CatalogPage({ page, search, scope }: { page: number; search: string; scope: SearchScope }) {
+export function CatalogPage({ page, search }: { page: number; search: string }) {
   const navigate = useNavigate()
   const offset = (page - 1) * bookPageSize
   const invalidQuery = Array.from(search).length > maxSearchLength || search.includes('\0')
-  const catalogEnabled = scope === 'catalog' && !invalidQuery
   // Only an empty first page establishes that the catalog has no matches.
-  const catalogQuery = useCatalogBooks(search ? 0 : offset, search, catalogEnabled)
+  const catalogQuery = useCatalogBooks(search ? 0 : offset, search, !invalidQuery)
   const noCatalogMatches = catalogQuery.isSuccess && catalogQuery.data.books.length === 0
-  const searchingContents = !invalidQuery && Boolean(search) && (scope === 'content' || noCatalogMatches)
-  const needsCatalogPage = catalogEnabled && Boolean(search) && offset > 0 && catalogQuery.isSuccess && !noCatalogMatches
+  const searchingContents = !invalidQuery && Boolean(search) && noCatalogMatches
+  const needsCatalogPage = !invalidQuery && Boolean(search) && offset > 0 && catalogQuery.isSuccess && !noCatalogMatches
   const catalogPageQuery = useCatalogBooks(offset, search, needsCatalogPage)
 
   const resetContentPage = searchingContents && offset > maxSearchOffset
@@ -35,9 +33,9 @@ export function CatalogPage({ page, search, scope }: { page: number; search: str
   const visiblePage = resetContentPage ? 1 : page
   useEffect(() => {
     if (resetContentPage) {
-      void navigate({ to: '/catalog', search: catalogSearchParams(search, scope), replace: true })
+      void navigate({ to: '/catalog', search: { search }, replace: true })
     }
-  }, [navigate, resetContentPage, scope, search])
+  }, [navigate, resetContentPage, search])
 
   const booksQuery = searchingContents ? contentQuery : needsCatalogPage ? catalogPageQuery : catalogQuery
   const queryToRetry = searchingContents && userQuery.isError ? userQuery : booksQuery
@@ -48,7 +46,7 @@ export function CatalogPage({ page, search, scope }: { page: number; search: str
   const hasMore = data?.has_more && (!searchingContents || contentOffset + bookPageSize <= maxSearchOffset)
 
   function changePage(nextPage: number) {
-    void navigate({ to: '/catalog', search: { ...catalogSearchParams(search, scope), page: nextPage > 1 ? nextPage : undefined } })
+    void navigate({ to: '/catalog', search: { search: search || undefined, page: nextPage > 1 ? nextPage : undefined } })
   }
 
   return (
@@ -56,9 +54,9 @@ export function CatalogPage({ page, search, scope }: { page: number; search: str
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Библиотека</p>
       <h1 className="pixel-heading mt-3 text-3xl font-semibold sm:text-4xl">Каталог книг</h1>
       <p className="mt-4 max-w-xl leading-7 text-muted-foreground">Для чтения книг по подписке нужен активный доступ.</p>
-      <CatalogSearchForm key={`${scope}:${search}`} search={search} />
+      <CatalogSearchForm key={search} search={search} />
 
-      {searchingContents && scope === 'catalog' && <p className="mt-4 text-sm text-muted-foreground">По названию и автору совпадений нет. Поиск по содержимому включён автоматически.</p>}
+      {searchingContents && <p className="mt-4 text-sm text-muted-foreground">По названию и автору совпадений нет. Поиск по содержимому включён автоматически.</p>}
       {searchingContents && <p className="mt-4 text-sm text-muted-foreground">{userQuery.data ? 'Показаны совпадения в книгах, доступных вашему аккаунту.' : 'Без входа поиск доступен по бесплатным книгам.'}</p>}
       {data && 'results' in data && data.degraded && <p className="mt-4 text-sm text-muted-foreground" role="status">Семантический поиск временно недоступен. Показаны совпадения по тексту.</p>}
 
@@ -107,7 +105,7 @@ function CatalogSearchForm({ search }: { search: string }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    void navigate({ to: '/catalog', search: catalogSearchParams(value.trim(), 'catalog') })
+    void navigate({ to: '/catalog', search: { search: value.trim() || undefined } })
   }
 
   return (

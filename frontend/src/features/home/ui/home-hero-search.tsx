@@ -1,7 +1,6 @@
 import { Search } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { FormEvent } from 'react'
-import { catalogSearchParams } from '@/features/catalog/model/catalog-search'
 import { maxSearchLength } from '@/features/catalog/model/content-search'
 import {
   InputGroup,
@@ -15,7 +14,7 @@ export function HeroSearch() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-    void navigate({ to: '/catalog', search: catalogSearchParams(query, 'catalog') })
+    void navigate({ to: '/catalog', search: { search: query || undefined } })
   }
 
   return (
