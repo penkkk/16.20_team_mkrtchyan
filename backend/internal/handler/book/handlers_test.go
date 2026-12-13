@@ -120,8 +120,9 @@ func TestListRoute(t *testing.T) {
 				t.Fatalf("input: %+v", svc.input)
 			}
 			if tt.name == "valid" {
-				if svc.input.Limit != 10 || svc.input.Offset != 20 || svc.input.Search != "go" || svc.input.Topic != "Go" {
-					t.Fatalf("input: %+v", svc.input)
+				wantInput := bookservice.ListInput{Limit: 10, Offset: 20, Search: "go", Topic: "Go"}
+				if svc.input != wantInput {
+					t.Fatalf("input: got %+v, want %+v", svc.input, wantInput)
 				}
 				var result ListResponse
 				if err := json.Unmarshal(recorder.Body.Bytes(), &result); err != nil || len(result.Books) != 1 || !result.HasMore || result.Books[0].Title != "Go" {
