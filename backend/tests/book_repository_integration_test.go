@@ -48,6 +48,15 @@ func testBookRepository(t *testing.T, repo *bookrepo.PostgresRepository) {
 	if err != nil || len(matches) != 1 || matches[0].ID != ids[2] {
 		t.Fatalf("filtered books: %+v, %v", matches, err)
 	}
+	for _, query := range []struct {
+		term string
+		want int
+	}{{"sqlc", 3}, {"aDa", 2}, {"golang", 0}} {
+		matches, err := repo.List(ctx, bookrepo.ListInput{Search: query.term, Limit: 10, TitleAuthorOnly: true})
+		if err != nil || len(matches) != query.want {
+			t.Fatalf("title and author search for %q: %+v, %v", query.term, matches, err)
+		}
+	}
 	if err := repo.Delete(ctx, ids[0]); err != nil {
 		t.Fatalf("delete book: %v", err)
 	}

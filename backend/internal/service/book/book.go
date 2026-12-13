@@ -51,7 +51,10 @@ func (s *bookService) cleanup(bucket, key string) {
 }
 
 func (s *bookService) List(ctx context.Context, input ListInput) (ListResult, error) {
-	books, err := s.repo.List(ctx, bookrepo.ListInput{Limit: input.Limit + 1, Offset: input.Offset, Search: input.Search, Topic: input.Topic})
+	books, err := s.repo.List(ctx, bookrepo.ListInput{
+		Limit: input.Limit + 1, Offset: input.Offset, Search: input.Search, Topic: input.Topic,
+		TitleAuthorOnly: input.TitleAuthorOnly,
+	})
 	if err != nil {
 		return ListResult{}, fmt.Errorf("list books: %w", err)
 	}

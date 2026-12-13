@@ -8,6 +8,6 @@ export const Route = createFileRoute('/catalog')({
 })
 
 function CatalogRoute() {
-  const { q = '', page = 1 } = Route.useSearch()
-  return <CatalogPage page={page} search={q} />
+  const { search, q, page = 1 } = Route.useSearch()
+  return <CatalogPage page={page} search={search ?? q ?? ''} scope={q ? 'content' : 'catalog'} />
 }

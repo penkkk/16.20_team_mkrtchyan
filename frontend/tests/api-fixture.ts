@@ -51,7 +51,11 @@ export async function installApi(page: Page, options: { authenticated?: boolean;
       if (path === '/books') state.catalogRequests.push(url.search)
       const search = (url.searchParams.get('search') ?? '').toLowerCase()
       const topic = url.searchParams.get('topic') ?? ''
-      const books = state.books.filter((book) => `${book.title} ${book.author} ${book.topic}`.toLowerCase().includes(search) && (!topic || topic === book.topic))
+      const titleAuthorOnly = url.searchParams.get('title_author_only') === 'true'
+      const books = state.books.filter((book) => {
+        const fields = titleAuthorOnly ? [book.title, book.author] : [book.title, book.author, book.topic]
+        return fields.some((field) => field.toLowerCase().includes(search)) && (!topic || topic === book.topic)
+      })
       const offset = Number(url.searchParams.get('offset')) || 0
       await route.fulfill({ status: state.catalogError ? 503 : 200, json: { books: books.slice(offset, offset + 20), offset, limit: 20, has_more: books.length > offset + 20 } })
     } else if (path === '/admin/upload' && method === 'POST') {

@@ -30,10 +30,11 @@ func (r *PostgresRepository) Create(ctx context.Context, input CreateInput) (str
 }
 
 type ListInput struct {
-	Search string
-	Topic  string
-	Limit  int
-	Offset int
+	Search          string
+	Topic           string
+	Limit           int
+	Offset          int
+	TitleAuthorOnly bool
 }
 
 type Book struct {
@@ -49,6 +50,7 @@ type Book struct {
 func (r *PostgresRepository) List(ctx context.Context, input ListInput) ([]Book, error) {
 	rows, err := r.queries.ListBooks(ctx, db.ListBooksParams{
 		Search: input.Search, Topic: input.Topic, PageLimit: int64(input.Limit), PageOffset: int64(input.Offset),
+		TitleAuthorOnly: input.TitleAuthorOnly,
 	})
 	if err != nil {
 		return nil, err
