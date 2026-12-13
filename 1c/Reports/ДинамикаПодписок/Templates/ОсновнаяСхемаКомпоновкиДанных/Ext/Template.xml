@@ -17,6 +17,16 @@
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
+			<dataPath>Источник</dataPath>
+			<field>Источник</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
 			<dataPath>Активных</dataPath>
 			<field>Активных</field>
 			<title xsi:type="v8:LocalStringType">
@@ -79,6 +89,7 @@
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
 	С.Момент КАК Момент,
+	ВЫБОР КОГДА С.Демо ТОГДА "Демо" ИНАЧЕ "Go" КОНЕЦ КАК Источник,
 	С.Активных КАК Активных,
 	С.Неактивных КАК Неактивных,
 	С.Подключено КАК Подключено,
@@ -94,6 +105,9 @@
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Момент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Источник</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Активных</dcsset:field>
