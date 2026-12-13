@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Когорта</dataPath>
+			<field>Когорта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц регистрации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Пользователей</dataPath>
+			<field>Пользователей</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователей</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Покупателей</dataPath>
+			<field>Покупателей</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Покупателей</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Конверсия</dataPath>
+			<field>Конверсия</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конверсия, %</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Часов</dataPath>
+			<field>Часов</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>До первой оплаты, ч (среднее)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Повторно</dataPath>
+			<field>Повторно</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Купили повторно</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Доля</dataPath>
+			<field>Доля</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доля среди покупателей, %</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	НАЧАЛОПЕРИОДА(Данные.Регистрация, МЕСЯЦ) КАК Когорта,
+	КОЛИЧЕСТВО(*) КАК Пользователей,
+	СУММА(ВЫБОР КОГДА Данные.Оплат &gt; 0 ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Покупателей,
+	ВЫБОР КОГДА КОЛИЧЕСТВО(*) &gt; 0
+		ТОГДА ВЫРАЗИТЬ((СУММА(ВЫБОР КОГДА Данные.Оплат &gt; 0 ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ)) * 100 / КОЛИЧЕСТВО(*) КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК Конверсия,
+	ВЫРАЗИТЬ(СРЕДНЕЕ(РАЗНОСТЬДАТ(Данные.Регистрация, Данные.ПерваяОплата, СЕКУНДА)) / 3600 КАК ЧИСЛО(20, 2)) КАК Часов,
+	СУММА(ВЫБОР КОГДА Данные.Оплат &gt; 1 ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Повторно,
+	ВЫБОР КОГДА КОЛИЧЕСТВО(Данные.ПерваяОплата) &gt; 0
+		ТОГДА ВЫРАЗИТЬ((СУММА(ВЫБОР КОГДА Данные.Оплат &gt; 1 ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ)) * 100 / КОЛИЧЕСТВО(Данные.ПерваяОплата) КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК Доля
+ИЗ
+	(ВЫБРАТЬ
+		Люди.ДатаРегистрации КАК Регистрация,
+		КОЛИЧЕСТВО(П.Ссылка) КАК Оплат,
+		МИНИМУМ(П.ДатаПлатежа) КАК ПерваяОплата
+	ИЗ Справочник.ПользователиБиблиотеки КАК Люди
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Платежи КАК П
+		ПО П.Пользователь = Люди.Ссылка
+			И НЕ П.ПометкаУдаления
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			И П.ДатаПлатежа &gt;= Люди.ДатаРегистрации
+			И П.ДатаПлатежа &lt;= &amp;Момент
+	ГДЕ НЕ Люди.ПометкаУдаления
+		И Люди.ДатаРегистрации &gt; ДАТАВРЕМЯ(1, 1, 1)
+		И Люди.ДатаРегистрации &lt;= &amp;Момент
+	СГРУППИРОВАТЬ ПО Люди.Ссылка, Люди.ДатаРегистрации) КАК Данные
+СГРУППИРОВАТЬ ПО
+	НАЧАЛОПЕРИОДА(Данные.Регистрация, МЕСЯЦ)</query>
+	</dataSet>
+	<parameter>
+		<name>Момент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Момент формирования</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДата()</expression>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Когорта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Пользователей</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Покупателей</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Конверсия</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Часов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Повторно</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Доля</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Когорта</dcsset:field>
+					<dcsset:orderType>Desc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Монетизация пользователей</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

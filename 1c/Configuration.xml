@@ -264,7 +264,11 @@
 		</Properties>
 		<ChildObjects>
 			<Language>Русский</Language>
-			<Subsystem>Отчетность</Subsystem>
+			<Subsystem>Каталог</Subsystem>
+			<Subsystem>Читатели</Subsystem>
+			<Subsystem>Подписки</Subsystem>
+			<Subsystem>Финансы</Subsystem>
+			<Subsystem>ОбменИСервис</Subsystem>
 			<Role>ПолныеПрава</Role>
 			<CommonModule>ЗагрузкаИзБиблиотеки</CommonModule>
 			<Constant>АдресAPIБиблиотеки</Constant>
@@ -280,12 +284,20 @@
 			<Enum>СтатусыПлатежа</Enum>
 			<Report>ОткрытияПоКнигам</Report>
 			<Report>ТопКнигЗаНеделю</Report>
+			<Report>АктивацияПользователей</Report>
+			<Report>УдержаниеПользователей</Report>
+			<Report>ВовлечённостьПользователей</Report>
+			<Report>ЭффективностьКаталога</Report>
+			<Report>МонетизацияПользователей</Report>
+			<Report>ФинансовыеПоказатели</Report>
+			<Report>ДинамикаПодписок</Report>
 			<Report>ПодпискиПоСтатусам</Report>
 			<Report>ПлатежиЗаПериод</Report>
 			<Report>АктивностьПользователей</Report>
 			<DataProcessor>ТестовыеДанные</DataProcessor>
 			<DataProcessor>ЗагрузкаДанныхБиблиотеки</DataProcessor>
 			<InformationRegister>ОткрытияЧиталки</InformationRegister>
+			<InformationRegister>ИсторияПодписок</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
