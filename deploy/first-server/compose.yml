@@ -36,6 +36,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-opd}
       POSTGRES_USER: ${POSTGRES_USER:-opd}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run init.sh first}
+    ports:
+      - "10.20.0.1:5432:5432"
     volumes:
       - postgres18_data:/var/lib/postgresql
     healthcheck:
@@ -69,6 +71,8 @@ services:
       GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?Run init.sh first}
       GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?Run init.sh first}
       GARAGE_DEFAULT_BUCKET: books
+    ports:
+      - "10.20.0.1:3900:3900"
     volumes:
       - ./garage.toml:/etc/garage.toml:ro
       - garage_meta:/var/lib/garage/meta
@@ -116,8 +120,8 @@ services:
       GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?Run init.sh first}
       GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?Run init.sh first}
       GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?Run init.sh first}
-      EMBEDDING_GRPC_TARGET: ""
-      EMBEDDING_SERVICE_TOKEN: ""
+      EMBEDDING_GRPC_TARGET: ${EMBEDDING_GRPC_TARGET:-}
+      EMBEDDING_SERVICE_TOKEN: ${EMBEDDING_SERVICE_TOKEN:-}
       EMBEDDING_TLS_ENABLED: "false"
       SEARCH_MODEL_VERSION: bge-m3@5617a9f61b028005a4858fdac845db406aefb181
     labels:
