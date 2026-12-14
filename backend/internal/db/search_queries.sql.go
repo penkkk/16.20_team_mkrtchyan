@@ -48,12 +48,14 @@ dense AS MATERIALIZED (
 ),
 ranked AS (
     SELECT book_id, page_number, chunk_index,
-           1.0::float8 / (60 + row_number() OVER (ORDER BY relevance DESC, book_id, page_number, chunk_index)) AS score
+           0.7::float8 / (60 + row_number() OVER (ORDER BY relevance DESC, book_id, page_number, chunk_index)) AS score
     FROM lexical
     UNION ALL
     SELECT book_id, page_number, chunk_index,
-           1.0::float8 / (60 + row_number() OVER (ORDER BY distance, book_id, page_number, chunk_index)) AS score
+           0.3::float8 / (60 + row_number() OVER (ORDER BY distance, book_id, page_number, chunk_index)) AS score
     FROM dense
+    -- Filter the bounded candidates, without asking HNSW to scan for replacements.
+    WHERE distance <= 0.55
 ),
 fused AS (
     SELECT book_id, page_number, chunk_index, sum(score)::float8 AS score
