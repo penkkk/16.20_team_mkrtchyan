@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Когорта</dataPath>
+			<field>Когорта</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц регистрации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Пользователей</dataPath>
+			<field>Пользователей</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователей</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Д1</dataPath>
+			<field>Д1</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыли книгу на следующий день, %</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Д7</dataPath>
+			<field>Д7</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыли книгу через 7 дней, %</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Д30</dataPath>
+			<field>Д30</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыли книгу через 30 дней, %</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Спящие</dataPath>
+			<field>Спящие</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Без открытий 30 суток после чтения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	НАЧАЛОПЕРИОДА(Данные.Регистрация, МЕСЯЦ) КАК Когорта,
+	КОЛИЧЕСТВО(*) КАК Пользователей,
+	ВЫБОР КОГДА СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 2) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) &gt; 0
+		ТОГДА ВЫРАЗИТЬ((СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 2) &lt;= &amp;Момент
+		И Данные.Д1 = 1 ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ)) * 100
+		/ СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 2) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК Д1,
+	ВЫБОР КОГДА СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 8) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) &gt; 0
+		ТОГДА ВЫРАЗИТЬ((СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 8) &lt;= &amp;Момент
+		И Данные.Д7 = 1 ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ)) * 100
+		/ СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 8) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК Д7,
+	ВЫБОР КОГДА СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 31) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) &gt; 0
+		ТОГДА ВЫРАЗИТЬ((СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 31) &lt;= &amp;Момент
+		И Данные.Д30 = 1 ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ)) * 100
+		/ СУММА(ВЫБОР КОГДА ДОБАВИТЬКДАТЕ(НАЧАЛОПЕРИОДА(Данные.Регистрация, ДЕНЬ), ДЕНЬ, 31) &lt;= &amp;Момент ТОГДА 1
+		ИНАЧЕ 0 КОНЕЦ) КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК Д30,
+	СУММА(ВЫБОР КОГДА Данные.Последнее &lt;= ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30) ТОГДА 1 ИНАЧЕ 0 КОНЕЦ) КАК Спящие
+ИЗ
+	(ВЫБРАТЬ
+		Люди.ДатаРегистрации КАК Регистрация,
+		МАКСИМУМ(ВЫБОР КОГДА РАЗНОСТЬДАТ(НАЧАЛОПЕРИОДА(Люди.ДатаРегистрации, ДЕНЬ), НАЧАЛОПЕРИОДА(События.ВремяОткрытия, ДЕНЬ), ДЕНЬ) = 1 ТОГДА 1
+			ИНАЧЕ 0 КОНЕЦ) КАК Д1,
+		МАКСИМУМ(ВЫБОР КОГДА РАЗНОСТЬДАТ(НАЧАЛОПЕРИОДА(Люди.ДатаРегистрации, ДЕНЬ), НАЧАЛОПЕРИОДА(События.ВремяОткрытия, ДЕНЬ), ДЕНЬ) = 7 ТОГДА 1
+			ИНАЧЕ 0 КОНЕЦ) КАК Д7,
+		МАКСИМУМ(ВЫБОР КОГДА РАЗНОСТЬДАТ(НАЧАЛОПЕРИОДА(Люди.ДатаРегистрации, ДЕНЬ), НАЧАЛОПЕРИОДА(События.ВремяОткрытия, ДЕНЬ), ДЕНЬ) = 30 ТОГДА 1
+			ИНАЧЕ 0 КОНЕЦ) КАК Д30,
+		МАКСИМУМ(События.ВремяОткрытия) КАК Последнее
+	ИЗ
+		Справочник.ПользователиБиблиотеки КАК Люди
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ОткрытияЧиталки КАК События
+		ПО События.Пользователь = Люди.Ссылка
+			И События.ВремяОткрытия &gt;= Люди.ДатаРегистрации
+			И События.ВремяОткрытия &lt;= &amp;Момент
+	ГДЕ
+		НЕ Люди.ПометкаУдаления
+		И Люди.ДатаРегистрации &gt; ДАТАВРЕМЯ(1, 1, 1)
+		И Люди.ДатаРегистрации &lt;= &amp;Момент
+	СГРУППИРОВАТЬ ПО
+		Люди.Ссылка, Люди.ДатаРегистрации) КАК Данные
+СГРУППИРОВАТЬ ПО
+	НАЧАЛОПЕРИОДА(Данные.Регистрация, МЕСЯЦ)</query>
+	</dataSet>
+	<parameter>
+		<name>Момент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Момент формирования</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДата()</expression>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Когорта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Пользователей</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Д1</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Д7</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Д30</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Спящие</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Когорта</dcsset:field>
+					<dcsset:orderType>Desc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Удержание пользователей по дням после регистрации</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

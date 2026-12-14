@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Нетто</dataPath>
+			<field>Нетто</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Чистые поступления, ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Чек</dataPath>
+			<field>Чек</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Средний чек, ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АРПУ</dataPath>
+			<field>АРПУ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ARPU, ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АРППУ</dataPath>
+			<field>АРППУ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ARPPU, ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЛТВ</dataPath>
+			<field>ЛТВ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>LTV на покупателя за всё время, ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МРР</dataPath>
+			<field>МРР</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>MRR (оценка), ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АРР</dataPath>
+			<field>АРР</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ARR (оценка), ₽</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Возвраты</dataPath>
+			<field>Возвраты</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Возвраты, % суммы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Успех</dataPath>
+			<field>Успех</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Успешные оплаты, % завершённых</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	Ф.Оплаты - Ф.Возвраты КАК Нетто,
+	ВЫБОР КОГДА Ф.Чеков &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Оплаты) * 1 / Ф.Чеков КАК ЧИСЛО(20, 2)) КОНЕЦ КАК Чек,
+	ВЫБОР КОГДА База.Всего &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Оплаты - Ф.Возвраты) * 1 / База.Всего КАК ЧИСЛО(20, 2)) КОНЕЦ КАК АРПУ,
+	ВЫБОР КОГДА Ф.Покупателей &gt; 0
+		ТОГДА ВЫРАЗИТЬ((Ф.Оплаты - Ф.Возвраты) * 1 / Ф.Покупателей КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК АРППУ,
+	ВЫБОР КОГДА Ф.ВсегоПокупателей &gt; 0
+		ТОГДА ВЫРАЗИТЬ((Ф.ЗаВсеВремя) * 1 / Ф.ВсегоПокупателей КАК ЧИСЛО(20, 2))
+		КОНЕЦ КАК ЛТВ,
+	ВЫБОР КОГДА Ф.Чеков &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Оплаты * База.Активных) * 1 / Ф.Чеков КАК ЧИСЛО(20, 2)) КОНЕЦ КАК МРР,
+	ВЫБОР КОГДА Ф.Чеков &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Оплаты * База.Активных) * 12 / Ф.Чеков КАК ЧИСЛО(20, 2)) КОНЕЦ КАК АРР,
+	ВЫБОР КОГДА Ф.Оплаты &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Возвраты) * 100 / Ф.Оплаты КАК ЧИСЛО(20, 2)) КОНЕЦ КАК Возвраты,
+	ВЫБОР КОГДА Ф.Завершено &gt; 0 ТОГДА ВЫРАЗИТЬ((Ф.Чеков) * 100 / Ф.Завершено КАК ЧИСЛО(20, 2)) КОНЕЦ КАК Успех
+ИЗ
+	(ВЫБРАТЬ
+		ЕСТЬNULL(СУММА(ВЫБОР КОГДА П.ДатаПлатежа &gt; ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			ТОГДА П.Сумма
+			ИНАЧЕ 0 КОНЕЦ), 0) КАК Оплаты,
+		ЕСТЬNULL(СУММА(ВЫБОР КОГДА П.ДатаПлатежа &gt; ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ВозвратЗаПодписку)
+			ТОГДА П.Сумма
+			ИНАЧЕ 0 КОНЕЦ), 0) КАК Возвраты,
+		КОЛИЧЕСТВО(ВЫБОР КОГДА П.ДатаПлатежа &gt; ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки) ТОГДА 1 КОНЕЦ) КАК Чеков,
+		КОЛИЧЕСТВО(ВЫБОР КОГДА П.ДатаПлатежа &gt; ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			И П.Статус В (ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен), ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Отклонен)) ТОГДА 1 КОНЕЦ) КАК Завершено,
+		КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ВЫБОР КОГДА П.ДатаПлатежа &gt; ДОБАВИТЬКДАТЕ(&amp;Момент, ДЕНЬ, -30)
+			И П.Пользователь &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПользователиБиблиотеки.ПустаяСсылка)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			ТОГДА П.Пользователь КОНЕЦ) КАК Покупателей,
+		КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ВЫБОР КОГДА П.Пользователь &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПользователиБиблиотеки.ПустаяСсылка)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			ТОГДА П.Пользователь КОНЕЦ) КАК ВсегоПокупателей,
+		ЕСТЬNULL(СУММА(ВЫБОР КОГДА П.Пользователь &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПользователиБиблиотеки.ПустаяСсылка)
+			И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+			И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ОплатаПодписки)
+			ТОГДА П.Сумма
+			ИНАЧЕ 0 КОНЕЦ), 0)
+			- ЕСТЬNULL(СУММА(ВЫБОР КОГДА П.Пользователь &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПользователиБиблиотеки.ПустаяСсылка)
+				И П.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыПлатежа.Проведен)
+				И П.ВидПлатежа = ЗНАЧЕНИЕ(Перечисление.ВидыПлатежей.ВозвратЗаПодписку)
+				ТОГДА П.Сумма
+				ИНАЧЕ 0 КОНЕЦ), 0) КАК ЗаВсеВремя
+	ИЗ Справочник.Платежи КАК П
+	ГДЕ НЕ П.ПометкаУдаления И П.ДатаПлатежа &lt;= &amp;Момент) КАК Ф
+	ВНУТРЕННЕЕ СОЕДИНЕНИЕ
+	(ВЫБРАТЬ
+		КОЛИЧЕСТВО(*) КАК Всего,
+		КОЛИЧЕСТВО(ВЫБОР КОГДА Люди.СтатусПодписки = ЗНАЧЕНИЕ(Перечисление.СтатусыПодписки.Активна) ТОГДА 1 КОНЕЦ) КАК Активных
+	ИЗ Справочник.ПользователиБиблиотеки КАК Люди
+	ГДЕ НЕ Люди.ПометкаУдаления
+		И Люди.ДатаРегистрации &gt; ДАТАВРЕМЯ(1, 1, 1)
+		И Люди.ДатаРегистрации &lt;= &amp;Момент) КАК База
+	ПО ИСТИНА</query>
+	</dataSet>
+	<parameter>
+		<name>Момент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Момент формирования</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДата()</expression>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Нетто</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Чек</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АРПУ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АРППУ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЛТВ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МРР</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АРР</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Возвраты</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Успех</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Финансы за 30 суток. Оценка MRR и ARR по среднему чеку за месяц подписки</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
