@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -224,7 +225,7 @@ func TestContentSearchIntegration(t *testing.T) {
 			}
 		})
 	}
-	t.Run("RRF boosts agreement and pagination is stable", func(t *testing.T) {
+	t.Run("weighted RRF prioritizes lexical matches and pagination is stable", func(t *testing.T) {
 		_, first := f.request(t, router, path+"&limit=1", "")
 		_, next := f.request(t, router, path+"&limit=1&offset=1", "")
 		if len(first.Results) != 1 || first.Results[0].BookID != lexical || !first.HasMore || len(next.Results) != 1 || next.Results[0].BookID == lexical {
@@ -341,6 +342,88 @@ func TestContentSearchIntegration(t *testing.T) {
 	})
 }
 
+func TestContentSearchRelevanceIntegration(t *testing.T) {
+	f := newSearchFixture(t)
+	// The query points along axis 0; construct normalized vectors on either side
+	// of the cutoff without relying on model-dependent semantic similarities.
+	vectorAtDistance := func(distance float64) embedding.Vector {
+		vector := testEmbeddingVector(0)
+		similarity := 1 - distance
+		vector.Values[0] = float32(similarity)
+		vector.Values[1] = float32(math.Sqrt(1 - similarity*similarity))
+		return vector
+	}
+	lexical := f.book(t, "free", "Relevance", []string{"Python programming"}, testEmbeddingVector(1), true)
+	agreement := f.book(t, "free", "Relevance", []string{"Python programming"}, testEmbeddingVector(0), true)
+	semantic := f.book(t, "free", "Relevance", []string{"A guide to scripting with indentation"}, vectorAtDistance(0.5499), true)
+	kolobok := f.book(t, "free", "Relevance", []string{"Жили-были старик со старухой. Испекла старуха колобок."}, vectorAtDistance(0.5501), true)
+	router := f.router(&searchEmbedderStub{vector: testEmbeddingVector(0)})
+	path := "/api/v1/search?q=python&topic=Relevance"
+
+	t.Run("python excludes the tale and preserves distant lexical matches", func(t *testing.T) {
+		code, result := f.request(t, router, path, "")
+		if code != 200 || result.Mode != "hybrid" || result.Degraded || result.HasMore || len(result.Results) != 3 || hasSearchBook(result, kolobok) {
+			t.Fatalf("status=%d result=%+v", code, result)
+		}
+		for i, id := range []string{agreement, lexical, semantic} {
+			if result.Results[i].BookID != id {
+				t.Fatalf("unexpected ranking: %+v", result.Results)
+			}
+		}
+	})
+	t.Run("branch weights and distance cutoff", func(t *testing.T) {
+		for _, tc := range []struct {
+			name, id string
+			weight   float64
+		}{
+			{"both branches", agreement, 1},
+			{"lexical survives distance one", lexical, 0.7},
+			{"semantic just below cutoff", semantic, 0.3},
+			{"semantic just above cutoff", kolobok, 0},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				code, result := f.request(t, router, path+"&book_id="+tc.id, "")
+				if code != 200 {
+					t.Fatalf("status=%d", code)
+				}
+				if tc.weight == 0 {
+					if len(result.Results) != 0 || result.Results == nil || result.HasMore {
+						t.Fatalf("distant-only search must be empty: %+v", result)
+					}
+					return
+				}
+				if len(result.Results) != 1 || len(result.Results[0].Matches) != 1 {
+					t.Fatalf("expected one book and match: %+v", result)
+				}
+				hit := result.Results[0]
+				if math.Abs(hit.Score-tc.weight/61) > 1e-12 || math.Abs(hit.Matches[0].Score-hit.Score) > 1e-12 {
+					t.Fatalf("unexpected weighted score: %+v", hit)
+				}
+			})
+		}
+	})
+	t.Run("pagination counts only surviving books", func(t *testing.T) {
+		code, first := f.request(t, router, path+"&limit=2", "")
+		if code != 200 || len(first.Results) != 2 || !first.HasMore || first.Results[0].BookID != agreement || first.Results[1].BookID != lexical {
+			t.Fatalf("first page: status=%d %+v", code, first)
+		}
+		code, next := f.request(t, router, path+"&limit=2&offset=2", "")
+		if code != 200 || len(next.Results) != 1 || next.HasMore || next.Results[0].BookID != semantic {
+			t.Fatalf("last page: status=%d %+v", code, next)
+		}
+		code, empty := f.request(t, router, path+"&limit=2&offset=3", "")
+		if code != 200 || len(empty.Results) != 0 || empty.Results == nil || empty.HasMore {
+			t.Fatalf("past last page: status=%d %+v", code, empty)
+		}
+	})
+	t.Run("fulltext fallback preserves distant exact matches", func(t *testing.T) {
+		code, result := f.request(t, f.router(nil), path+"&book_id="+lexical, "")
+		if code != 200 || result.Mode != "fulltext" || !result.Degraded || len(result.Results) != 1 || result.Results[0].BookID != lexical {
+			t.Fatalf("fallback: status=%d %+v", code, result)
+		}
+	})
+}
+
 func TestSearchWithRealBGE(t *testing.T) {
 	target := os.Getenv("OPD_TEST_EMBEDDING_TARGET")
 	if target == "" {
@@ -348,14 +431,61 @@ func TestSearchWithRealBGE(t *testing.T) {
 	}
 	f := newSearchFixture(t)
 	client := newEmbeddingClient(t, embedding.Options{Target: target, Token: os.Getenv("OPD_TEST_EMBEDDING_TOKEN"), Timeout: 5 * time.Second})
-	text := "PostgreSQL indexes speed up database queries. Vector search retrieves passages by semantic similarity instead of exact word matches."
-	vector, err := client.Encode(context.Background(), text)
-	if err != nil {
-		t.Fatal(err)
+	texts := []string{
+		"PostgreSQL indexes speed up database queries. Vector search retrieves passages by semantic similarity instead of exact word matches.",
+		"Python is a programming language. This chapter explains Python variables, functions, lists, and scripting.",
+		"Жили-были старик со старухой. Испекла старуха колобок и положила на окно остудить. Колобок покатился по дорожке в лес и встретил зайца, волка, медведя и лису.",
 	}
-	id := f.book(t, "free", "Databases", []string{text}, vector, true)
-	code, result := f.request(t, f.router(client), "/api/v1/search?book_id="+id+"&q="+url.QueryEscape("как искать фрагменты по смыслу"), "")
-	if code != 200 || result.Mode != "hybrid" || result.Degraded || !hasSearchBook(result, id) || result.Results[0].Matches[0].PageNumber != 1 {
-		t.Fatalf("real BGE response: status=%d %+v", code, result)
+	ids := make([]string, len(texts))
+	vectors := make([]embedding.Vector, len(texts))
+	for i, text := range texts {
+		vector, err := client.Encode(context.Background(), text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		vectors[i] = vector
+		ids[i] = f.book(t, "free", "BGE relevance", []string{text}, vector, true)
+	}
+	for _, tc := range []struct {
+		query    string
+		relevant int
+	}{
+		{"как искать фрагменты по смыслу", 0},
+		{"How do I retrieve passages by their meaning?", 0},
+		{"python", 1},
+	} {
+		t.Run(tc.query, func(t *testing.T) {
+			// Reuse each real query embedding for search and threshold diagnostics.
+			query, err := client.Encode(context.Background(), tc.query)
+			if err != nil {
+				t.Fatal(err)
+			}
+			distances := make([]float64, len(vectors))
+			for i, vector := range vectors {
+				var dot, queryNorm, norm float64
+				for j, value := range vector.Values {
+					x, y := float64(value), float64(query.Values[j])
+					dot += x * y
+					norm += x * x
+					queryNorm += y * y
+				}
+				distances[i] = 1 - dot/math.Sqrt(norm*queryNorm)
+			}
+			for _, cutoff := range []float64{0.50, 0.55, 0.60} {
+				t.Logf("max_distance=%.2f relevant_dense_match=%t kolobok_dense_match=%t distances=%v",
+					cutoff, distances[tc.relevant] <= cutoff, distances[2] <= cutoff, distances)
+			}
+			router := f.router(&searchEmbedderStub{vector: query})
+			path := "/api/v1/search?topic=BGE+relevance&q=" + url.QueryEscape(tc.query)
+			code, result := f.request(t, router, path, "")
+			if code != 200 || result.Mode != "hybrid" || result.Degraded || !hasSearchBook(result, ids[tc.relevant]) || hasSearchBook(result, ids[2]) {
+				t.Fatalf("real BGE response: status=%d %+v", code, result)
+			}
+			for _, hit := range result.Results {
+				if len(hit.Matches) == 0 || hit.Matches[0].PageNumber != 1 {
+					t.Fatalf("missing source page: %+v", hit)
+				}
+			}
+		})
 	}
 }
