@@ -355,8 +355,8 @@ func TestContentSearchRelevanceIntegration(t *testing.T) {
 	}
 	lexical := f.book(t, "free", "Relevance", []string{"Python programming"}, testEmbeddingVector(1), true)
 	agreement := f.book(t, "free", "Relevance", []string{"Python programming"}, testEmbeddingVector(0), true)
-	semantic := f.book(t, "free", "Relevance", []string{"A guide to scripting with indentation"}, vectorAtDistance(0.5499), true)
-	kolobok := f.book(t, "free", "Relevance", []string{"Жили-были старик со старухой. Испекла старуха колобок."}, vectorAtDistance(0.5501), true)
+	semantic := f.book(t, "free", "Relevance", []string{"A guide to scripting with indentation"}, vectorAtDistance(0.4499), true)
+	kolobok := f.book(t, "free", "Relevance", []string{"Жили-были старик со старухой. Испекла старуха колобок."}, vectorAtDistance(0.4501), true)
 	router := f.router(&searchEmbedderStub{vector: testEmbeddingVector(0)})
 	path := "/api/v1/search?q=python&topic=Relevance"
 
@@ -471,7 +471,7 @@ func TestSearchWithRealBGE(t *testing.T) {
 				}
 				distances[i] = 1 - dot/math.Sqrt(norm*queryNorm)
 			}
-			for _, cutoff := range []float64{0.50, 0.55, 0.60} {
+			for _, cutoff := range []float64{0.45, 0.50, 0.55, 0.60} {
 				t.Logf("max_distance=%.2f relevant_dense_match=%t kolobok_dense_match=%t distances=%v",
 					cutoff, distances[tc.relevant] <= cutoff, distances[2] <= cutoff, distances)
 			}
