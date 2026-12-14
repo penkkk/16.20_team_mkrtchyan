@@ -55,7 +55,7 @@ ranked AS (
            0.3::float8 / (60 + row_number() OVER (ORDER BY distance, book_id, page_number, chunk_index)) AS score
     FROM dense
     -- Filter the bounded candidates, without asking HNSW to scan for replacements.
-    WHERE distance <= 0.55
+    WHERE distance <= 0.45
 ),
 fused AS (
     SELECT book_id, page_number, chunk_index, sum(score)::float8 AS score
