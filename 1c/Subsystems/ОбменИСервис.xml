@@ -23,6 +23,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.ТокенAPIБиблиотеки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.ПоследнийИДСобытия</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.ДатаИзмененияПлатежей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СпискиБиблиотекиКлиент</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

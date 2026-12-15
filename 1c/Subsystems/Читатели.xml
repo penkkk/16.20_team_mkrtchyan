@@ -21,6 +21,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Report.АктивацияПользователей</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ВовлечённостьПользователей</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.УдержаниеПользователей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonCommand.ОбновитьСписки</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

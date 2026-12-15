@@ -272,6 +272,8 @@
 			<Role>ПолныеПрава</Role>
 			<Role>Директор</Role>
 			<CommonModule>ЗагрузкаИзБиблиотеки</CommonModule>
+			<CommonModule>СпискиБиблиотекиКлиент</CommonModule>
+			<CommonCommand>ОбновитьСписки</CommonCommand>
 			<Constant>АдресAPIБиблиотеки</Constant>
 			<Constant>ТокенAPIБиблиотеки</Constant>
 			<Constant>ПоследнийИДСобытия</Constant>

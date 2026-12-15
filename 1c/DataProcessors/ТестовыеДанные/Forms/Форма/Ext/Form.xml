@@ -23,6 +23,16 @@
 			<CommandName>Form.Command.Очистить</CommandName>
 			<ExtendedTooltip name="ОчиститьРасширеннаяПодсказка" id="4"/>
 		</Button>
+		<Button name="ОбновитьСписки" id="17">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ОбновитьСписки</CommandName>
+			<ExtendedTooltip name="ОбновитьСпискиРасширеннаяПодсказка" id="18"/>
+		</Button>
+		<Button name="ПоказатьКниги" id="19">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ПоказатьКниги</CommandName>
+			<ExtendedTooltip name="ПоказатьКнигиРасширеннаяПодсказка" id="20"/>
+		</Button>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -62,6 +72,24 @@
 				</v8:item>
 			</ToolTip>
 			<Action>Очистить</Action>
+		</Command>
+		<Command name="ОбновитьСписки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить списки</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбновитьСписки</Action>
+		</Command>
+		<Command name="ПоказатьКниги" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать книги</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПоказатьКниги</Action>
 		</Command>
 	</Commands>
 </Form>
